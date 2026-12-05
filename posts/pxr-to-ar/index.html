@@ -104,6 +104,34 @@
     figcaption { font-family: var(--nb-font-label) !important; font-weight: 600 !important; letter-spacing: 0.07em; text-transform: uppercase; color: var(--surrogate-teal) !important; font-size: 0.75rem; margin-top: 0.5rem; }
     figcaption::before { content: "Figure " counter(figure-counter) ". "; }
     figcaption .cap-body { display: block; font-family: var(--nb-font-sans); font-weight: 400; font-size: 0.88rem; text-transform: none; letter-spacing: normal; color: var(--surrogate-muted-color); margin-top: 0.2rem; line-height: 1.55; }
+    .assay-matrix-panel {
+      background: #fff;
+      border-radius: 4px;
+      padding: clamp(0.4rem, 2vw, 1.5rem);
+    }
+    .assay-matrix {
+      width: 100%;
+      table-layout: fixed;
+      border-collapse: collapse;
+      text-align: center;
+      font-family: var(--nb-font-sans);
+      font-size: clamp(0.8125rem, 1.6vw, 1.125rem);
+      line-height: 1.2;
+      overflow-wrap: anywhere;
+    }
+    .assay-matrix col:first-child { width: 21%; }
+    .assay-matrix th, .assay-matrix td { padding: 0.85rem clamp(0.2rem, 1vw, 0.85rem); }
+    .assay-matrix th { color: var(--surrogate-charcoal); font-weight: 600; }
+    .assay-matrix tbody td {
+      padding-block: clamp(0.85rem, 4vw, 2.5rem);
+      border: 1px solid #a8aaa8;
+      background: #ecefed;
+      color: #46554c;
+      font-weight: 700;
+    }
+    .assay-matrix td.matrix-positive { background: #e4efe7; color: #275b43; }
+    .assay-matrix td.matrix-nonspecific { background: #f0e1da; color: #873f2c; }
+    .assay-matrix td.matrix-warning { background: #f2ead6; color: #79531b; }
     .figure-placeholder { background-color: var(--bs-code-bg-color); border: 2px dashed var(--surrogate-charcoal-20); border-radius: 4px; padding: 3rem 2rem; text-align: center; font-family: var(--nb-font-mono); font-size: 0.85rem; color: var(--surrogate-muted-color); }
     blockquote { border-left: 0.35rem solid var(--surrogate-orange); padding: 0.5rem 1rem; margin: 1.5rem 0; color: var(--surrogate-charcoal-68); font-style: italic; }
     code { font-family: var(--nb-font-mono); font-weight: 300; color: var(--bs-code-color); background-color: var(--bs-code-bg-color); padding: 0.1em 0.35em; border-radius: 3px; font-size: 0.88em; }
@@ -182,9 +210,34 @@
       </div>
 
       <figure>
-        <img src="./figures/four_classes_pxr.png"
-             alt="Four classes from two reporters: Primary high + Counter-screen low = Real PXR activator; Primary high + Counter-screen high = Nonspecific signal; Primary low + Counter-screen low = Inactive; Primary low + Counter-screen high = Assay artifact">
-        <figcaption>
+        <div class="assay-matrix-panel">
+          <table class="assay-matrix" aria-labelledby="pxr-matrix-caption">
+            <colgroup>
+              <col>
+              <col span="2">
+            </colgroup>
+            <thead>
+              <tr>
+                <td></td>
+                <th scope="col">Counter-screen low</th>
+                <th scope="col">Counter-screen high</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">Primary high</th>
+                <td class="matrix-positive">Real PXR activator</td>
+                <td class="matrix-nonspecific">Nonspecific signal</td>
+              </tr>
+              <tr>
+                <th scope="row">Primary low</th>
+                <td>Inactive</td>
+                <td class="matrix-warning">Assay artifact</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <figcaption id="pxr-matrix-caption">
           <span class="cap-body">Four classes from two reporters.</span>
         </figcaption>
       </figure>
@@ -199,9 +252,43 @@
       <p>The model is given a baseline AR-responsive reporter assay, the same reporter assay under pharmacological AR blockade with nilutamide, and a parallel cell-viability counter-screen. A strong reporter response alone is not enough to say that the compound's effect is AR-dependent! The model must reason about how the response changes under receptor blockade and whether cytotoxicity provides an alternative explanation. In other words, a molecule that shows strong activity in the baseline AR agonist assay, but substantially reduced activity in the AR agonist assay + nilutamide, is more likely to have AR-dependent activity because blocking AR suppresses the reporter response. However, if the molecule also causes substantial loss of cell viability (AR + nilutamide viability counter-screen) at similar concentrations, then cytotoxicity might be the reason for the change in reporter signal, and it's not clear whether the molecule is AR-dependent or not. Therefore, the model must take into account assay values <em>from all three assays</em> in order to make a statamtent about AR-dependency. The matrix below explains what different assay values might mean, specifically what it means in relation to the other variables.w</p>
 
       <figure>
-        <img src="./figures/ar_decision_matrix.png"
-             alt="AR decision matrix: Baseline high + Activity drops under blockade + cells viable = AR-dependent agonist; Baseline high + Activity persists under blockade + cells viable = Blockade-insensitive; Baseline high + Viability compromised = Cytotoxic confounder; etc.">
-        <figcaption>
+        <div class="assay-matrix-panel">
+          <table class="assay-matrix" aria-labelledby="ar-matrix-caption">
+            <colgroup>
+              <col>
+              <col span="3">
+            </colgroup>
+            <thead>
+              <tr>
+                <td></td>
+                <th scope="col">Activity drops under blockade; cells viable</th>
+                <th scope="col">Activity persists under blockade; cells viable</th>
+                <th scope="col">Viability compromised</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">Baseline high</th>
+                <td class="matrix-positive">AR-dependent agonist</td>
+                <td class="matrix-nonspecific">Blockade-insensitive</td>
+                <td class="matrix-warning">Cytotoxic confounder</td>
+              </tr>
+              <tr>
+                <th scope="row">Baseline moderate</th>
+                <td class="matrix-positive">Weak AR signal</td>
+                <td>Inconclusive</td>
+                <td class="matrix-warning">Likely cytotoxic</td>
+              </tr>
+              <tr>
+                <th scope="row">Baseline low</th>
+                <td>Inactive</td>
+                <td>Inactive</td>
+                <td>Cytotoxic only</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <figcaption id="ar-matrix-caption">
           <span class="cap-body">AR decision matrix: what different assay values might mean.</span>
         </figcaption>
       </figure>
