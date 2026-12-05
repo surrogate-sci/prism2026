@@ -1,6 +1,6 @@
 :root {
   /* Canonical Surrogate Science blog palette. */
-  --surrogate-paper: #F5F0E2;
+  --surrogate-paper: #FAF8F0;
   --surrogate-teal: #235F66;
   --surrogate-orange: #F28A1C;
   --surrogate-amber: #FFB83E;
@@ -10,8 +10,8 @@
   --surrogate-charcoal-68: rgba(48, 51, 47, 0.68);
   --surrogate-charcoal-50: rgba(48, 51, 47, 0.5);
   --surrogate-charcoal-20: rgba(48, 51, 47, 0.2);
-  --surrogate-paper-50: rgba(245, 240, 226, 0.5);
-  --surrogate-paper-20: rgba(245, 240, 226, 0.2);
+  --surrogate-paper-50: rgba(250, 248, 240, 0.5);
+  --surrogate-paper-20: rgba(250, 248, 240, 0.2);
 
   --surrogate-body-color: var(--surrogate-charcoal);
   --surrogate-label-color: var(--surrogate-teal);

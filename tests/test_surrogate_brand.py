@@ -4,7 +4,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).parents[1]
 THEME = ROOT / "_extensions/surrogate-sci/ss-pub-theme"
-ALLOWED = {"#F5F0E2", "#235F66", "#F28A1C", "#FFB83E", "#30332F"}
+ALLOWED = {"#FAF8F0", "#235F66", "#F28A1C", "#FFB83E", "#30332F"}
 
 
 def test_active_css_uses_only_approved_hex_palette():

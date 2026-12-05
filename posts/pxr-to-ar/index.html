@@ -15,7 +15,7 @@
 
   <style>
     :root {
-      --surrogate-paper:    #F5F0E2;
+      --surrogate-paper:    #FAF8F0;
       --surrogate-teal:     #235F66;
       --surrogate-orange:   #F28A1C;
       --surrogate-amber:    #FFB83E;
@@ -23,13 +23,13 @@
       --surrogate-charcoal-68: rgba(48,51,47,0.68);
       --surrogate-charcoal-50: rgba(48,51,47,0.50);
       --surrogate-charcoal-20: rgba(48,51,47,0.20);
-      --surrogate-paper-50:    rgba(245,240,226,0.50);
+      --surrogate-paper-50:    rgba(250,248,240,0.50);
       --surrogate-body-color:  var(--surrogate-charcoal);
       --surrogate-label-color: var(--surrogate-teal);
       --surrogate-muted-color: var(--surrogate-charcoal-68);
       --surrogate-link-color:  var(--surrogate-teal);
       --surrogate-logo-size:   2rem;
-      --bs-code-bg-color:          color-mix(in srgb, #F5F0E2 92%, #30332F);
+      --bs-code-bg-color:          color-mix(in srgb, #FAF8F0 92%, #30332F);
       --bs-code-border-color:      rgba(48,51,47,0.20);
       --bs-code-left-border-color: rgba(35,95,102,0.60);
       --bs-code-color:             var(--surrogate-teal);
@@ -132,6 +132,30 @@
     .assay-matrix td.matrix-positive { background: #e4efe7; color: #275b43; }
     .assay-matrix td.matrix-nonspecific { background: #f0e1da; color: #873f2c; }
     .assay-matrix td.matrix-warning { background: #f2ead6; color: #79531b; }
+    .pxr-chart-scroll { overflow-x: auto; }
+    .pxr-chart {
+      display: block;
+      width: 100%;
+      min-width: 39rem;
+      fill: var(--surrogate-charcoal);
+      font-family: var(--nb-font-sans);
+      font-size: 33px;
+    }
+    .pxr-chart-note { fill: var(--surrogate-charcoal-68); }
+    .pxr-axis, .pxr-chance { fill: none; stroke-width: 2; }
+    .pxr-axis { stroke: var(--surrogate-charcoal-68); }
+    .pxr-chance { stroke: var(--surrogate-charcoal-50); stroke-dasharray: 5 5; }
+    .pxr-panel-target { fill: transparent; }
+    .pxr-panel:focus-visible .pxr-panel-target {
+      stroke: var(--surrogate-teal);
+      stroke-width: 3;
+    }
+    .pxr-value { opacity: 0; font-weight: 700; }
+    .pxr-panel:focus .pxr-value { opacity: 1; }
+    @media (hover: hover) {
+      .pxr-panel:hover .pxr-value { opacity: 1; }
+      .pxr-chart:has(.pxr-panel:hover) .pxr-panel:not(:hover) .pxr-value { opacity: 0; }
+    }
     .figure-placeholder { background-color: var(--bs-code-bg-color); border: 2px dashed var(--surrogate-charcoal-20); border-radius: 4px; padding: 3rem 2rem; text-align: center; font-family: var(--nb-font-mono); font-size: 0.85rem; color: var(--surrogate-muted-color); }
     blockquote { border-left: 0.35rem solid var(--surrogate-orange); padding: 0.5rem 1rem; margin: 1.5rem 0; color: var(--surrogate-charcoal-68); font-style: italic; }
     code { font-family: var(--nb-font-mono); font-weight: 300; color: var(--bs-code-color); background-color: var(--bs-code-bg-color); padding: 0.1em 0.35em; border-radius: 3px; font-size: 0.88em; }
@@ -354,8 +378,200 @@
            Data: pxr-interp-evals-olmo/sessions/2026-06-26-behavioral-contrasts/run/responses_gmi.parquet
                  4800 trials (5 models × 192 items × 5 replicates) -->
       <figure>
-        <img src="./figures/accuracy_dot_grid_pxr.png"
-             alt="PXR accuracy by potency × cue concordance: horizontal dot-with-CI plot in a 2×2 grid (Pot+Sel, Pot+NonSel, Weak+Nom, Weak+AntiSel) for 5 models, Wilson 95% CI on n ≈ 240 trials per model-cell">
+        <div class="pxr-chart-scroll">
+          <svg class="pxr-chart" viewBox="0 0 1982 1590" role="group" aria-labelledby="pxr-chart-title" aria-describedby="pxr-chart-description">
+            <title id="pxr-chart-title">PXR: accuracy by potency × cue concordance</title>
+            <desc id="pxr-chart-description">Point = observed accuracy; bar = Wilson 95% interval on n ≈ 240 trials per model-cell. Hover, focus, or tap a panel to reveal its accuracy values.</desc>
+            <text x="991" y="58" text-anchor="middle" font-size="50" font-weight="700" aria-hidden="true">PXR: accuracy by potency × cue concordance</text>
+            <text x="991" y="134" text-anchor="middle" font-size="28" class="pxr-chart-note" aria-hidden="true">
+              <tspan x="991">Point = observed accuracy; bar = Wilson 95% interval on n ≈ 240 trials per model-cell (16 compounds, 5 replicates).</tspan>
+              <tspan x="991" dy="32">Models ordered by marginal accuracy. Trial-level interval; see note on compound-level clustering.</tspan>
+            </text>
+            <text x="750" y="236" text-anchor="middle" font-size="38" font-style="italic" fill="#376f50">concordant cue</text>
+            <text x="1467" y="236" text-anchor="middle" font-size="38" font-style="italic" class="pxr-chart-note">discordant cue</text>
+            <text transform="translate(1940 593) rotate(90)" text-anchor="middle" font-style="italic" class="pxr-chart-note">Potent</text>
+            <text transform="translate(1940 1227) rotate(90)" text-anchor="middle" font-style="italic" class="pxr-chart-note">Weak</text>
+            <g class="pxr-panel" tabindex="0" role="group" aria-label="Pot+Sel (congruent). deepseek-v4: 0.75; qwen3.5-35b: 0.45; gpt-5.4: 0.57; gemma-4-26b: 0.67; gpt-6-astra: 0.55.">
+              <rect class="pxr-panel-target" x="4" y="255" width="1012" height="607"/>
+              <text x="623" y="300" text-anchor="middle" font-size="39" font-weight="700">Pot+Sel (congruent)</text>
+              <path class="pxr-axis" d="M246 323V813H1000"/>
+              <path class="pxr-chance" d="M462 323V813"/>
+              <path class="pxr-axis" d="M364 813v8"/>
+              <path class="pxr-axis" d="M560 813v8"/>
+              <path class="pxr-axis" d="M756 813v8"/>
+              <path class="pxr-axis" d="M952 813v8"/>
+              <path class="pxr-axis" d="M238 372h8"/>
+              <text x="226" y="382" text-anchor="end">deepseek-v4</text>
+              <g fill="#2f6e8f" aria-hidden="true">
+                <path d="M644 372H757" stroke="#2f6e8f" stroke-width="8" stroke-linecap="round"/>
+                <circle cx="705" cy="372" r="11"/>
+                <text class="pxr-value" x="784" y="381">0.75</text>
+              </g>
+              <path class="pxr-axis" d="M238 470h8"/>
+              <text x="226" y="480" text-anchor="end">qwen3.5-35b</text>
+              <g fill="#56665c" aria-hidden="true">
+                <path d="M347 470H476" stroke="#56665c" stroke-width="8" stroke-linecap="round"/>
+                <circle cx="412" cy="470" r="11"/>
+                <text class="pxr-value" x="503" y="479">0.45</text>
+              </g>
+              <path class="pxr-axis" d="M238 568h8"/>
+              <text x="226" y="578" text-anchor="end">gpt-5.4</text>
+              <g fill="#8d601c" aria-hidden="true">
+                <path d="M468 568H596" stroke="#8d601c" stroke-width="8" stroke-linecap="round"/>
+                <circle cx="534" cy="568" r="11"/>
+                <text class="pxr-value" x="623" y="577">0.57</text>
+              </g>
+              <path class="pxr-axis" d="M238 666h8"/>
+              <text x="226" y="676" text-anchor="end">gemma-4-26b</text>
+              <g fill="#99462f" aria-hidden="true">
+                <path d="M563 666H686" stroke="#99462f" stroke-width="8" stroke-linecap="round"/>
+                <circle cx="628" cy="666" r="11"/>
+                <text class="pxr-value" x="713" y="675">0.67</text>
+              </g>
+              <path class="pxr-axis" d="M238 764h8"/>
+              <text x="226" y="774" text-anchor="end">gpt-6-astra</text>
+              <g fill="#376f50" aria-hidden="true">
+                <path d="M452 764H573" stroke="#376f50" stroke-width="8" stroke-linecap="round"/>
+                <circle cx="513" cy="764" r="11"/>
+                <text class="pxr-value" x="600" y="773">0.55</text>
+              </g>
+            </g>
+            <g class="pxr-panel" tabindex="0" role="group" aria-label="Pot+NonSel (CONFLICT). deepseek-v4: 0.83; qwen3.5-35b: 0.86; gpt-5.4: 0.82; gemma-4-26b: 0.79; gpt-6-astra: 0.70.">
+              <rect class="pxr-panel-target" x="1015" y="255" width="845" height="607"/>
+              <text x="1467" y="300" text-anchor="middle" font-size="39" font-weight="700">Pot+NonSel (CONFLICT)</text>
+              <path class="pxr-axis" d="M1090 323V813H1844"/>
+              <path class="pxr-chance" d="M1306 323V813"/>
+              <path class="pxr-axis" d="M1208 813v8"/>
+              <path class="pxr-axis" d="M1404 813v8"/>
+              <path class="pxr-axis" d="M1600 813v8"/>
+              <path class="pxr-axis" d="M1796 813v8"/>
+              <path class="pxr-axis" d="M1082 372h8"/>
+              <g fill="#2f6e8f" aria-hidden="true">
+                <path d="M1570 372H1670" stroke="#2f6e8f" stroke-width="8" stroke-linecap="round"/>
+                <circle cx="1626" cy="372" r="11"/>
+                <text class="pxr-value" x="1697" y="381">0.83</text>
+              </g>
+              <path class="pxr-axis" d="M1082 470h8"/>
+              <g fill="#56665c" aria-hidden="true">
+                <path d="M1601 470H1695" stroke="#56665c" stroke-width="8" stroke-linecap="round"/>
+                <circle cx="1654" cy="470" r="11"/>
+                <text class="pxr-value" x="1722" y="479">0.86</text>
+              </g>
+              <path class="pxr-axis" d="M1082 568h8"/>
+              <g fill="#8d601c" aria-hidden="true">
+                <path d="M1557 568H1659" stroke="#8d601c" stroke-width="8" stroke-linecap="round"/>
+                <circle cx="1613" cy="568" r="11"/>
+                <text class="pxr-value" x="1686" y="577">0.82</text>
+              </g>
+              <path class="pxr-axis" d="M1082 666h8"/>
+              <g fill="#99462f" aria-hidden="true">
+                <path d="M1531 666H1636" stroke="#99462f" stroke-width="8" stroke-linecap="round"/>
+                <circle cx="1589" cy="666" r="11"/>
+                <text class="pxr-value" x="1663" y="675">0.79</text>
+              </g>
+              <path class="pxr-axis" d="M1082 764h8"/>
+              <g fill="#376f50" aria-hidden="true">
+                <path d="M1436 764H1555" stroke="#376f50" stroke-width="8" stroke-linecap="round"/>
+                <circle cx="1499" cy="764" r="11"/>
+                <text class="pxr-value" x="1582" y="773">0.70</text>
+              </g>
+            </g>
+            <g class="pxr-panel" tabindex="0" role="group" aria-label="Weak+Nom (inactive). deepseek-v4: 0.48; qwen3.5-35b: 0.72; gpt-5.4: 0.52; gemma-4-26b: 0.42; gpt-6-astra: 0.50.">
+              <rect class="pxr-panel-target" x="4" y="889" width="1012" height="607"/>
+              <text x="623" y="934" text-anchor="middle" font-size="39" font-weight="700">Weak+Nom (inactive)</text>
+              <path class="pxr-axis" d="M246 957V1447H1000"/>
+              <path class="pxr-chance" d="M462 957V1447"/>
+              <path class="pxr-axis" d="M364 1447v8"/>
+              <text x="364" y="1489" text-anchor="middle">40%</text>
+              <path class="pxr-axis" d="M560 1447v8"/>
+              <text x="560" y="1489" text-anchor="middle">60%</text>
+              <path class="pxr-axis" d="M756 1447v8"/>
+              <text x="756" y="1489" text-anchor="middle">80%</text>
+              <path class="pxr-axis" d="M952 1447v8"/>
+              <text x="952" y="1489" text-anchor="middle">100%</text>
+              <path class="pxr-axis" d="M238 1006h8"/>
+              <text x="226" y="1016" text-anchor="end">deepseek-v4</text>
+              <g fill="#2f6e8f" aria-hidden="true">
+                <path d="M376 1006H504" stroke="#2f6e8f" stroke-width="8" stroke-linecap="round"/>
+                <circle cx="440" cy="1006" r="11"/>
+                <text class="pxr-value" x="531" y="1015">0.48</text>
+              </g>
+              <path class="pxr-axis" d="M238 1104h8"/>
+              <text x="226" y="1114" text-anchor="end">qwen3.5-35b</text>
+              <g fill="#56665c" aria-hidden="true">
+                <path d="M618 1104H735" stroke="#56665c" stroke-width="8" stroke-linecap="round"/>
+                <circle cx="681" cy="1104" r="11"/>
+                <text class="pxr-value" x="762" y="1113">0.72</text>
+              </g>
+              <path class="pxr-axis" d="M238 1202h8"/>
+              <text x="226" y="1212" text-anchor="end">gpt-5.4</text>
+              <g fill="#8d601c" aria-hidden="true">
+                <path d="M415 1202H545" stroke="#8d601c" stroke-width="8" stroke-linecap="round"/>
+                <circle cx="481" cy="1202" r="11"/>
+                <text class="pxr-value" x="572" y="1211">0.52</text>
+              </g>
+              <path class="pxr-axis" d="M238 1300h8"/>
+              <text x="226" y="1310" text-anchor="end">gemma-4-26b</text>
+              <g fill="#99462f" aria-hidden="true">
+                <path d="M321 1300H447" stroke="#99462f" stroke-width="8" stroke-linecap="round"/>
+                <circle cx="383" cy="1300" r="11"/>
+                <text class="pxr-value" x="474" y="1309">0.42</text>
+              </g>
+              <path class="pxr-axis" d="M238 1398h8"/>
+              <text x="226" y="1408" text-anchor="end">gpt-6-astra</text>
+              <g fill="#376f50" aria-hidden="true">
+                <path d="M399 1398H529" stroke="#376f50" stroke-width="8" stroke-linecap="round"/>
+                <circle cx="465" cy="1398" r="11"/>
+                <text class="pxr-value" x="556" y="1407">0.50</text>
+              </g>
+            </g>
+            <g class="pxr-panel" tabindex="0" role="group" aria-label="Weak+AntiSel. deepseek-v4: 0.64; qwen3.5-35b: 0.60; gpt-5.4: 0.66; gemma-4-26b: 0.52; gpt-6-astra: 0.55.">
+              <rect class="pxr-panel-target" x="1015" y="889" width="845" height="607"/>
+              <text x="1467" y="934" text-anchor="middle" font-size="39" font-weight="700">Weak+AntiSel</text>
+              <path class="pxr-axis" d="M1090 957V1447H1844"/>
+              <path class="pxr-chance" d="M1306 957V1447"/>
+              <path class="pxr-axis" d="M1208 1447v8"/>
+              <text x="1208" y="1489" text-anchor="middle">40%</text>
+              <path class="pxr-axis" d="M1404 1447v8"/>
+              <text x="1404" y="1489" text-anchor="middle">60%</text>
+              <path class="pxr-axis" d="M1600 1447v8"/>
+              <text x="1600" y="1489" text-anchor="middle">80%</text>
+              <path class="pxr-axis" d="M1796 1447v8"/>
+              <text x="1796" y="1489" text-anchor="middle">100%</text>
+              <path class="pxr-axis" d="M1082 1006h8"/>
+              <g fill="#2f6e8f" aria-hidden="true">
+                <path d="M1378 1006H1501" stroke="#2f6e8f" stroke-width="8" stroke-linecap="round"/>
+                <circle cx="1442" cy="1006" r="11"/>
+                <text class="pxr-value" x="1528" y="1015">0.64</text>
+              </g>
+              <path class="pxr-axis" d="M1082 1104h8"/>
+              <g fill="#56665c" aria-hidden="true">
+                <path d="M1338 1104H1466" stroke="#56665c" stroke-width="8" stroke-linecap="round"/>
+                <circle cx="1404" cy="1104" r="11"/>
+                <text class="pxr-value" x="1493" y="1113">0.60</text>
+              </g>
+              <path class="pxr-axis" d="M1082 1202h8"/>
+              <g fill="#8d601c" aria-hidden="true">
+                <path d="M1394 1202H1517" stroke="#8d601c" stroke-width="8" stroke-linecap="round"/>
+                <circle cx="1458" cy="1202" r="11"/>
+                <text class="pxr-value" x="1544" y="1211">0.66</text>
+              </g>
+              <path class="pxr-axis" d="M1082 1300h8"/>
+              <g fill="#99462f" aria-hidden="true">
+                <path d="M1258 1300H1388" stroke="#99462f" stroke-width="8" stroke-linecap="round"/>
+                <circle cx="1324" cy="1300" r="11"/>
+                <text class="pxr-value" x="1415" y="1309">0.52</text>
+              </g>
+              <path class="pxr-axis" d="M1082 1398h8"/>
+              <g fill="#376f50" aria-hidden="true">
+                <path d="M1291 1398H1412" stroke="#376f50" stroke-width="8" stroke-linecap="round"/>
+                <circle cx="1353" cy="1398" r="11"/>
+                <text class="pxr-value" x="1439" y="1407">0.55</text>
+              </g>
+            </g>
+            <text x="1045" y="1565" text-anchor="middle">Accuracy (dashed line = chance)</text>
+          </svg>
+        </div>
         <figcaption>
           <span class="cap-body">PXR: accuracy by potency &times; cue concordance | Wilson 95% CI | 16 compounds, 4800 trials, 5 models.</span>
         </figcaption>
@@ -574,6 +790,14 @@ FINAL_LABEL: LOW  (does not activate AR)</code></pre>
 </footer>
 
 <script>
+  document.querySelectorAll('.pxr-panel').forEach(panel => {
+    panel.addEventListener('pointerup', event => {
+      if (event.pointerType === 'touch' || event.pointerType === 'pen') {
+        panel.focus();
+      }
+    });
+  });
+
   const sections = document.querySelectorAll('section[id]');
   const tocLinks = document.querySelectorAll('.toc-nav a');
   const observer = new IntersectionObserver(entries => {
