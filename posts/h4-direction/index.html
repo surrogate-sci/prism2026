@@ -403,12 +403,41 @@
        ============================================================ */
     figure { margin: 2rem 0; }
 
+    .h4-figure-scroll { overflow-x: auto; }
+    .h4-figure-table { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
+    .h4-figure-table caption { padding: 0 0 0.6rem; color: var(--surrogate-teal); font-weight: 700; text-align: left; }
+    .h4-figure-table th, .h4-figure-table td {
+      padding: 0.55rem 0.65rem;
+      border-bottom: 1px solid var(--surrogate-charcoal-20);
+      text-align: left;
+      vertical-align: middle;
+    }
+    .h4-transfer-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr)); gap: 1.1rem; }
+    .h4-transfer-table caption small { font-weight: 400; }
+    .h4-transfer-table td:not(:empty) { font-weight: 700; text-align: center; }
+    .h4-transfer-table th { font-size: 0.8rem; }
+
     figure img {
       max-width: 100%;
       height: auto;
       border-radius: 4px;
       display: block;
     }
+
+    .h4-steering-scroll { overflow-x: auto; }
+    .h4-steering-plot { position: relative; min-width: var(--plot-min-width); }
+    .h4-steering-plot img { width: 100%; border-radius: 0; }
+    .h4-steering-target {
+      position: absolute;
+      padding: 0;
+      border: 0;
+      background: transparent;
+      cursor: pointer;
+    }
+    .h4-steering-target.is-active { background: rgba(167, 215, 244, 0.24); }
+    .h4-steering-target:focus-visible { outline: 2px solid var(--surrogate-teal); outline-offset: -2px; }
+    .h4-steering-value { display: block; font-size: 0.95rem; color: var(--surrogate-teal); }
+    .h4-steering-value:not(:empty) { margin: 0.45rem 0; }
 
     figcaption {
       font-family: var(--nb-font-label) !important;
@@ -688,8 +717,8 @@
       <h2>Methodology</h2>
 
       <figure>
-        <img src="./figures/data_partitioning_and_pipeline.png"
-             alt="A: Data partitioning — All PXR compounds are split into training compounds or holdout compounds (70 training and 9 hold-out respectively). Of these, we generate 80 train claims and 12 holdout claims. Some compounds can fit multiple templates (examples in Appendix X). B: Probe pipeline — Input prompt through Qwen2.5-7B-Instruct, layer 14, standardize, L2 logistic probe, P(TRUE).">
+        <a href="./figures/data_partitioning_and_pipeline.svg"><img src="./figures/data_partitioning_and_pipeline.svg"
+             alt="Data partitioning diagram with 92 ordinary and 38 confounded examples, and the Qwen2.5-7B-Instruct probe pipeline from prompt to P(TRUE). See the linked SVG for the full diagram."></a>
         <figcaption>Figure 1
           <span class="cap-body">Our data partition, and how our true/false probes were trained.</span>
         </figcaption>
@@ -755,8 +784,20 @@
       </table>
 
       <figure>
-        <img src="./figures/experimental_controls_table.png"
-             alt="Experimental Controls table showing: Claim type (True/Confounded/False), Chemistry context (Full/Stripped), Prompt template (6-8 variants), Assertion order (Forward/Reversed), Model (Mistral-7B/Qwen-7B/Gemma-4B), Causal test (Steer confounded to corrected)">
+        <div class="h4-figure-scroll" tabindex="0" aria-label="Scrollable experimental controls table">
+        <table class="h4-figure-table">
+          <caption>Experimental controls</caption>
+          <thead><tr><th scope="col">Control</th><th scope="col">Levels</th><th scope="col">Why it matters</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Claim type</th><td>True · Confounded · False</td><td>Core manipulation — what the model is asked to judge</td></tr>
+            <tr><th scope="row">Chemistry context</th><td>Full context · Stripped</td><td>Chemistry context dominates residual-stream reps</td></tr>
+            <tr><th scope="row">Prompt template</th><td>6–8 variants</td><td>Probe must generalise across surface rewrites</td></tr>
+            <tr><th scope="row">Assertion order</th><td>Forward · Reversed</td><td>Controls for position / order bias</td></tr>
+            <tr><th scope="row">Model</th><td>Mistral-7B · Qwen-7B · Gemma-4B</td><td>Replication across architectures</td></tr>
+            <tr><th scope="row">Causal test</th><td>Steer confounded → corrected</td><td>Activation patching confirms causal role of direction</td></tr>
+          </tbody>
+        </table>
+      </div>
         <figcaption>Table X
           <span class="cap-body">Different things we controlled for in the methodology. Experimental Controls, and why we used them.</span>
         </figcaption>
@@ -794,7 +835,7 @@
       <h2>Results</h2>
 
       <figure>
-        <img src="./figures/methodology_bar_charts.png"
+        <img src="./figures/methodology_bar_charts.svg"
              alt="H4 methodology: probing truth representations across framing conditions — True claim, Confounded key case, False claim">
         <figcaption>Figure 2
           <span class="cap-body">H4 methodology: probing truth representations across framing conditions.</span>
@@ -808,7 +849,7 @@
       <p>A behavioral threshold refers to the point at which models will demonstrate a behavioral response to a stimulus (claim). More practically, it is the pEC50 gap below which the model stops calling a compound 'selective' and switches to 'not selective'. The plot shows that threshold is nearly the same regardless of whether the prompt uses chemistry framing or stripped/anonymous numerical framing, but varies by model.</p>
 
       <figure>
-        <img src="./figures/behavioral_threshold.png"
+        <img src="./figures/behavioral_threshold.svg"
              alt="Behavioral threshold: 7B model only rejects confounded claims when null reporter strictly exceeds PXR reporter (gap &lt; 0)">
         <figcaption>Figure 3
           <span class="cap-body">Behavioral threshold by model and context framing.</span>
@@ -848,8 +889,32 @@
       <p>Context transfer &mdash; does the chemistry-context direction work on stripped prompts, and vice versa? This 2&times;2 matrix tests: if I train an L2 logistic-regression probe in one context, does it correctly classify claims in the other context?</p>
 
       <figure>
-        <img src="./figures/context_transfer_matrices.png"
-             alt="Context transfer matrices for Qwen3-4B at layer 18, gemma-4-E4b-it at layer 23, and Qwen3-14B at layer 38">
+        <div class="h4-transfer-grid">
+        <table class="h4-figure-table h4-transfer-table">
+          <caption>Qwen3-4B · layer 18 <small>AUROC</small></caption>
+          <thead><tr><td></td><th scope="col">Tested on stripped prompts</th><th scope="col">Tested on chemistry templates (LOTO mean)</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Trained on stripped context</th><td style="background:#006837;color:#fff">1.000</td><td style="background:#f9da80;color:#30332f">0.400</td></tr>
+            <tr><th scope="row">Trained on chemistry context</th><td style="background:#fcfbbb;color:#30332f">0.500</td><td style="background:#137d43;color:#fff">0.933</td></tr>
+          </tbody>
+        </table>
+        <table class="h4-figure-table h4-transfer-table">
+          <caption>gemma-4-E4B-it · layer 23 <small>AUROC</small></caption>
+          <thead><tr><td></td><th scope="col">Tested on stripped prompts</th><th scope="col">Tested on chemistry templates (LOTO mean)</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Trained on stripped context</th><td style="background:#006837;color:#fff">1.000</td><td style="background:#a6d66d;color:#30332f">0.711</td></tr>
+            <tr><th scope="row">Trained on chemistry context</th><td style="background:#006837;color:#fff">1.000</td><td style="background:#006837;color:#fff">1.000</td></tr>
+          </tbody>
+        </table>
+        <table class="h4-figure-table h4-transfer-table">
+          <caption>Qwen3-14B · layer 38 <small>AUROC</small></caption>
+          <thead><tr><td></td><th scope="col">Tested on stripped prompts</th><th scope="col">Tested on chemistry templates (LOTO mean)</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Trained on stripped context</th><td style="background:#006837;color:#fff">1.000</td><td style="background:#fff0ac;color:#30332f">0.467</td></tr>
+            <tr><th scope="row">Trained on chemistry context</th><td style="background:#fcfbbb;color:#30332f">0.500</td><td style="background:#319957;color:#fff">0.867</td></tr>
+          </tbody>
+        </table>
+      </div>
         <figcaption>Figure 5
           <span class="cap-body">Context transfer matrices for three models.</span>
         </figcaption>
@@ -870,16 +935,47 @@
       <p>At &alpha; = 1, in-domain steering flipped 100% of confounded claims to the correct answer, but also inadvertently flipped 28% of actually-true claims</p>
 
       <figure>
-        <img src="./figures/steering_combined.png"
-             alt="Activation steering at alpha = 1: In-domain truth probe flips 100% confounded and 28% true claims; Random norm-matched flips 0% confounded and 72% true claims">
+        <div class="h4-steering">
+          <div class="h4-steering-scroll">
+            <div class="h4-steering-plot" style="--plot-min-width:22rem">
+              <img src="./figures/steering_combined.svg" alt="">
+              <div role="group" aria-label="Explore steering flip rates">
+                <button type="button" class="h4-steering-target" aria-label="In-domain truth probe · Confounded claims · 100% flipped" style="left:18.5343%;width:14.0951%;top:19.3676%;height:67.3464%"></button>
+                <button type="button" class="h4-steering-target" aria-label="In-domain truth probe · True claims · 28.07% flipped" style="left:32.6295%;width:14.0951%;top:19.3676%;height:67.3464%"></button>
+                <button type="button" class="h4-steering-target" aria-label="Norm-matched random direction · Confounded claims · 0% flipped" style="left:65.5181%;width:14.0951%;top:19.3676%;height:67.3464%"></button>
+                <button type="button" class="h4-steering-target" aria-label="Norm-matched random direction · True claims · 71.93% flipped" style="left:79.6132%;width:14.0951%;top:19.3676%;height:67.3464%"></button>
+              </div>
+            </div>
+          </div>
+          <output class="h4-steering-value" aria-live="polite"></output>
+        </div>
         <figcaption>Figure 6
           <span class="cap-body">Activation steering at &alpha; = 1.</span>
         </figcaption>
       </figure>
 
       <figure>
-        <img src="./figures/steering_alpha_sweep_v2.png"
-             alt="Flip rate across steering strengths: confounded claims peak at alpha = 1, true claims remain mostly unaffected">
+        <div class="h4-steering">
+          <div class="h4-steering-scroll">
+            <div class="h4-steering-plot" style="--plot-min-width:33rem">
+              <img src="./figures/steering_alpha_sweep_v2.svg" alt="">
+              <div role="group" aria-label="Explore steering flip rates">
+                <button type="button" class="h4-steering-target" aria-label="α = -10 · Confounded: 0% flipped · True: 0% flipped" style="left:10.5391%;width:13.9109%;top:10.3774%;height:73.5853%"></button>
+                <button type="button" class="h4-steering-target" aria-label="α = -5 · Confounded: 0% flipped · True: 0% flipped" style="left:24.4500%;width:15.8982%;top:10.3774%;height:73.5853%"></button>
+                <button type="button" class="h4-steering-target" aria-label="α = -2 · Confounded: 0% flipped · True: 0% flipped" style="left:40.3482%;width:7.9491%;top:10.3774%;height:73.5853%"></button>
+                <button type="button" class="h4-steering-target" aria-label="α = -1 · Confounded: 87.5% flipped · True: 5.26% flipped" style="left:48.2973%;width:2.9809%;top:10.3774%;height:73.5853%"></button>
+                <button type="button" class="h4-steering-target" aria-label="α = -0.5 · Confounded: 37.5% flipped · True: 0% flipped" style="left:51.2783%;width:1.9873%;top:10.3774%;height:73.5853%"></button>
+                <button type="button" class="h4-steering-target" aria-label="α = 0 · Confounded: 0% flipped · True: 0% flipped" style="left:53.2655%;width:1.9873%;top:10.3774%;height:73.5853%"></button>
+                <button type="button" class="h4-steering-target" aria-label="α = 0.5 · Confounded: 50% flipped · True: 17.54% flipped" style="left:55.2528%;width:1.9873%;top:10.3774%;height:73.5853%"></button>
+                <button type="button" class="h4-steering-target" aria-label="α = 1 · Confounded: 100% flipped · True: 28.07% flipped" style="left:57.2401%;width:2.9809%;top:10.3774%;height:73.5853%"></button>
+                <button type="button" class="h4-steering-target" aria-label="α = 2 · Confounded: 31.25% flipped · True: 12.28% flipped" style="left:60.2210%;width:7.9491%;top:10.3774%;height:73.5853%"></button>
+                <button type="button" class="h4-steering-target" aria-label="α = 5 · Confounded: 0% flipped · True: 0% flipped" style="left:68.1701%;width:15.8982%;top:10.3774%;height:73.5853%"></button>
+                <button type="button" class="h4-steering-target" aria-label="α = 10 · Confounded: 0% flipped · True: 0% flipped" style="left:84.0683%;width:13.9109%;top:10.3774%;height:73.5853%"></button>
+              </div>
+            </div>
+          </div>
+          <output class="h4-steering-value" aria-live="polite"></output>
+        </div>
         <figcaption>Figure 7
           <span class="cap-body">Flip rate across steering strengths.</span>
         </figcaption>
@@ -915,7 +1011,7 @@
       <p>Answer: sweep, and those were the first layers to reach holdout AUROC of 1.0 for each model (Mistral peaks at layer 14, Qwen at layer 18). But to be honest the other layers might have something interesting, so this is on the to do.</p>
 
       <figure>
-        <img src="./figures/layer_sweep_qwen.png"
+        <img src="./figures/layer_sweep_qwen.svg"
              alt="H4 Layer Sweep for Qwen2.5-7B-Instruct showing E1 probe discrimination, E2 confounded gap, and probe logit by class and layer">
         <figcaption>Appendix Figure
           <span class="cap-body">H4 Layer Sweep &mdash; Qwen2.5-7B-Instruct.</span>
@@ -1041,6 +1137,19 @@
      TOC ACTIVE-LINK SCRIPT
      ================================================================ -->
 <script>
+  document.querySelectorAll('.h4-steering').forEach(plot => {
+    const targets = plot.querySelectorAll('.h4-steering-target');
+    const output = plot.querySelector('.h4-steering-value');
+    targets.forEach(target => {
+      ['pointerenter', 'focus', 'click'].forEach(event => {
+        target.addEventListener(event, () => {
+          targets.forEach(other => other.classList.toggle('is-active', other === target));
+          output.textContent = target.getAttribute('aria-label');
+        });
+      });
+    });
+  });
+
   const sections = document.querySelectorAll('section[id]');
   const tocLinks = document.querySelectorAll('.toc-nav a');
 
