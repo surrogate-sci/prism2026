@@ -260,6 +260,14 @@
       font-family: var(--nb-font-serif);
       font-size: 1.4rem;
     }
+    .pxr-sweep-selector select {
+      margin-left: 0.4rem;
+      padding: 0.35rem;
+      color: inherit;
+      background: var(--surrogate-paper);
+      border: 1px solid var(--surrogate-charcoal-50);
+      font: inherit;
+    }
     .pxr-sweep-result { margin: 1rem 0; }
     .pxr-sweep-chart { position: relative; min-width: 32rem; }
     .pxr-sweep-chart svg { display: block; width: 100%; height: auto; fill: var(--surrogate-charcoal); font-size: 15px; }
@@ -7170,58 +7178,157 @@
 </details>
 <h2 id="results">Results</h2>
 <h3>Measured PXR example-count sweep</h3>
+<div class="pxr-sweep-selector"><label for="pxr-sweep-model">Model</label>
+<select id="pxr-sweep-model">
+<option value="astra">GPT-6 Astra · GMI</option>
+<option value="otel">OTel-LLM-32B-IT · Featherless</option>
+</select></div>
+<div class="pxr-sweep-run" data-sweep-model="astra">
 <div class="pxr-sweep-result">
   <div class="pxr-sweep-legend"><span>● Model error</span><span>◆ Support-mean error</span></div>
-  <div class="molecule-grid-scroll">
-    <div class="pxr-sweep-chart">
+  <div class="molecule-grid-scroll"><div class="pxr-sweep-chart">
       <svg viewBox="0 0 760 390" aria-hidden="true" focusable="false">
         <text x="15" y="22" class="sweep-axis-title">Numeric estimates (%)</text>
         <text x="15" y="192" class="sweep-axis-title">Mean absolute error (pEC₅₀)</text>
         <path d="M62 44H750" class="sweep-rule"/><text x="54" y="48" text-anchor="end">100</text>
         <path d="M62 93H750" class="sweep-rule"/><text x="54" y="97" text-anchor="end">50</text>
         <path d="M62 142H750" class="sweep-rule"/><text x="54" y="146" text-anchor="end">0</text>
-        <path d="M62 215H750" class="sweep-rule"/><text x="54" y="219" text-anchor="end">0.50</text>
-        <path d="M62 275H750" class="sweep-rule"/><text x="54" y="279" text-anchor="end">0.25</text>
+        <path d="M62 215H750" class="sweep-rule"/><text x="54" y="219" text-anchor="end">0.80</text>
+        <path d="M62 245H750" class="sweep-rule"/><text x="54" y="249" text-anchor="end">0.60</text>
+        <path d="M62 275H750" class="sweep-rule"/><text x="54" y="279" text-anchor="end">0.40</text>
+        <path d="M62 305H750" class="sweep-rule"/><text x="54" y="309" text-anchor="end">0.20</text>
+        <path d="M62 335H750" class="sweep-rule"/><text x="54" y="339" text-anchor="end">0</text>
+        <text x="406" y="382" text-anchor="middle" class="sweep-axis-title">Examples per prompt</text>
+        <rect x="82.4" y="44.0" width="28" height="98.0" fill="#398477"/>
+        <circle cx="96.4" cy="225.8" r="5" fill="#235f66"/>
+        <text x="96.4" y="354" text-anchor="middle">0</text>
+        <rect x="151.2" y="44.0" width="28" height="98.0" fill="#398477"/>
+        <circle cx="160.2" cy="288.6" r="5" fill="#235f66"/>
+        <path d="M170.2 270.4l6 6-6 6-6-6Z" fill="#a85c30"/>
+        <text x="165.2" y="354" text-anchor="middle">1</text>
+        <rect x="220.0" y="44.0" width="28" height="98.0" fill="#398477"/>
+        <circle cx="229.0" cy="292.9" r="5" fill="#235f66"/>
+        <path d="M239.0 271.8l6 6-6 6-6-6Z" fill="#a85c30"/>
+        <text x="234.0" y="354" text-anchor="middle">2</text>
+        <rect x="288.8" y="44.0" width="28" height="98.0" fill="#398477"/>
+        <circle cx="297.8" cy="296.9" r="5" fill="#235f66"/>
+        <path d="M307.8 273.6l6 6-6 6-6-6Z" fill="#a85c30"/>
+        <text x="302.8" y="354" text-anchor="middle">3</text>
+        <rect x="357.6" y="44.0" width="28" height="98.0" fill="#398477"/>
+        <circle cx="366.6" cy="295.2" r="5" fill="#235f66"/>
+        <path d="M376.6 271.2l6 6-6 6-6-6Z" fill="#a85c30"/>
+        <text x="371.6" y="354" text-anchor="middle">4</text>
+        <rect x="426.4" y="44.0" width="28" height="98.0" fill="#398477"/>
+        <circle cx="435.4" cy="297.7" r="5" fill="#235f66"/>
+        <path d="M445.4 271.9l6 6-6 6-6-6Z" fill="#a85c30"/>
+        <text x="440.4" y="354" text-anchor="middle">5</text>
+        <rect x="495.2" y="44.0" width="28" height="98.0" fill="#398477"/>
+        <circle cx="504.2" cy="303.8" r="5" fill="#235f66"/>
+        <path d="M514.2 273.2l6 6-6 6-6-6Z" fill="#a85c30"/>
+        <text x="509.2" y="354" text-anchor="middle">6</text>
+        <rect x="564.0" y="44.0" width="28" height="98.0" fill="#398477"/>
+        <circle cx="573.0" cy="306.4" r="5" fill="#235f66"/>
+        <path d="M583.0 277.2l6 6-6 6-6-6Z" fill="#a85c30"/>
+        <text x="578.0" y="354" text-anchor="middle">7</text>
+        <rect x="632.8" y="44.0" width="28" height="98.0" fill="#398477"/>
+        <circle cx="641.8" cy="308.2" r="5" fill="#235f66"/>
+        <path d="M651.8 278.0l6 6-6 6-6-6Z" fill="#a85c30"/>
+        <text x="646.8" y="354" text-anchor="middle">8</text>
+        <rect x="701.6" y="44.0" width="28" height="98.0" fill="#398477"/>
+        <circle cx="710.6" cy="309.1" r="5" fill="#235f66"/>
+        <path d="M720.6 281.3l6 6-6 6-6-6Z" fill="#a85c30"/>
+        <text x="715.6" y="354" text-anchor="middle">9</text>
+      </svg>
+      <div class="pxr-sweep-targets" aria-label="Explore by example count" role="group">
+        <button type="button" aria-label="0 examples. 10 of 10 prompts returned a numeric estimate. Model MAE 0.728 · Support-mean MAE unavailable with zero examples." data-count="0 examples" data-estimates="10 of 10 prompts returned a numeric estimate" data-errors="Model MAE 0.728 · Support-mean MAE unavailable with zero examples."></button>
+        <button type="button" aria-label="1 example. 30 of 30 prompts returned a numeric estimate. Model MAE 0.309 · Support-mean MAE 0.391 · Model error 0.082 lower." data-count="1 example" data-estimates="30 of 30 prompts returned a numeric estimate" data-errors="Model MAE 0.309 · Support-mean MAE 0.391 · Model error 0.082 lower."></button>
+        <button type="button" aria-label="2 examples. 30 of 30 prompts returned a numeric estimate. Model MAE 0.281 · Support-mean MAE 0.381 · Model error 0.100 lower." data-count="2 examples" data-estimates="30 of 30 prompts returned a numeric estimate" data-errors="Model MAE 0.281 · Support-mean MAE 0.381 · Model error 0.100 lower."></button>
+        <button type="button" aria-label="3 examples. 30 of 30 prompts returned a numeric estimate. Model MAE 0.254 · Support-mean MAE 0.370 · Model error 0.115 lower." data-count="3 examples" data-estimates="30 of 30 prompts returned a numeric estimate" data-errors="Model MAE 0.254 · Support-mean MAE 0.370 · Model error 0.115 lower."></button>
+        <button type="button" aria-label="4 examples. 30 of 30 prompts returned a numeric estimate. Model MAE 0.265 · Support-mean MAE 0.386 · Model error 0.120 lower." data-count="4 examples" data-estimates="30 of 30 prompts returned a numeric estimate" data-errors="Model MAE 0.265 · Support-mean MAE 0.386 · Model error 0.120 lower."></button>
+        <button type="button" aria-label="5 examples. 30 of 30 prompts returned a numeric estimate. Model MAE 0.249 · Support-mean MAE 0.380 · Model error 0.132 lower." data-count="5 examples" data-estimates="30 of 30 prompts returned a numeric estimate" data-errors="Model MAE 0.249 · Support-mean MAE 0.380 · Model error 0.132 lower."></button>
+        <button type="button" aria-label="6 examples. 30 of 30 prompts returned a numeric estimate. Model MAE 0.208 · Support-mean MAE 0.372 · Model error 0.164 lower." data-count="6 examples" data-estimates="30 of 30 prompts returned a numeric estimate" data-errors="Model MAE 0.208 · Support-mean MAE 0.372 · Model error 0.164 lower."></button>
+        <button type="button" aria-label="7 examples. 30 of 30 prompts returned a numeric estimate. Model MAE 0.191 · Support-mean MAE 0.345 · Model error 0.155 lower." data-count="7 examples" data-estimates="30 of 30 prompts returned a numeric estimate" data-errors="Model MAE 0.191 · Support-mean MAE 0.345 · Model error 0.155 lower."></button>
+        <button type="button" aria-label="8 examples. 30 of 30 prompts returned a numeric estimate. Model MAE 0.178 · Support-mean MAE 0.340 · Model error 0.162 lower." data-count="8 examples" data-estimates="30 of 30 prompts returned a numeric estimate" data-errors="Model MAE 0.178 · Support-mean MAE 0.340 · Model error 0.162 lower."></button>
+        <button type="button" aria-label="9 examples. 10 of 10 prompts returned a numeric estimate. Model MAE 0.173 · Support-mean MAE 0.318 · Model error 0.145 lower." data-count="9 examples" data-estimates="10 of 10 prompts returned a numeric estimate" data-errors="Model MAE 0.173 · Support-mean MAE 0.318 · Model error 0.145 lower."></button>
+      </div>
+  </div></div>
+  <output class="pxr-sweep-readout" aria-live="polite"><strong>Explore an example count</strong><span>Hover, focus, or tap a column to see its estimates and errors.</span><span></span></output>
+</div>
+<details class="experiment-detail">
+  <summary>Exact sweep results</summary>
+  <div class="molecule-grid-scroll" tabindex="0" aria-label="Scrollable PXR sweep results">
+    <table aria-label="OpenADMET PXR example-count sweep, GPT-6 Astra · GMI">
+      <thead><tr><th scope="col">Examples</th><th scope="col">Numeric responses / prompts</th><th scope="col">Unique targets with estimates</th><th scope="col">Model MAE (pEC₅₀)</th><th scope="col">Support-mean MAE (same responses)</th></tr></thead>
+      <tbody>
+      <tr><th scope="row">0</th><td>10 / 10</td><td>10</td><td>0.728</td><td>—</td></tr>
+      <tr><th scope="row">1</th><td>30 / 30</td><td>10</td><td>0.309</td><td>0.391</td></tr>
+      <tr><th scope="row">2</th><td>30 / 30</td><td>10</td><td>0.281</td><td>0.381</td></tr>
+      <tr><th scope="row">3</th><td>30 / 30</td><td>10</td><td>0.254</td><td>0.370</td></tr>
+      <tr><th scope="row">4</th><td>30 / 30</td><td>10</td><td>0.265</td><td>0.386</td></tr>
+      <tr><th scope="row">5</th><td>30 / 30</td><td>10</td><td>0.249</td><td>0.380</td></tr>
+      <tr><th scope="row">6</th><td>30 / 30</td><td>10</td><td>0.208</td><td>0.372</td></tr>
+      <tr><th scope="row">7</th><td>30 / 30</td><td>10</td><td>0.191</td><td>0.345</td></tr>
+      <tr><th scope="row">8</th><td>30 / 30</td><td>10</td><td>0.178</td><td>0.340</td></tr>
+      <tr><th scope="row">9</th><td>10 / 10</td><td>10</td><td>0.173</td><td>0.318</td></tr>
+      </tbody>
+    </table>
+  </div>
+</details>
+</div>
+<div class="pxr-sweep-run" data-sweep-model="otel" hidden>
+<div class="pxr-sweep-result">
+  <div class="pxr-sweep-legend"><span>● Model error</span><span>◆ Support-mean error</span></div>
+  <div class="molecule-grid-scroll"><div class="pxr-sweep-chart">
+      <svg viewBox="0 0 760 390" aria-hidden="true" focusable="false">
+        <text x="15" y="22" class="sweep-axis-title">Numeric estimates (%)</text>
+        <text x="15" y="192" class="sweep-axis-title">Mean absolute error (pEC₅₀)</text>
+        <path d="M62 44H750" class="sweep-rule"/><text x="54" y="48" text-anchor="end">100</text>
+        <path d="M62 93H750" class="sweep-rule"/><text x="54" y="97" text-anchor="end">50</text>
+        <path d="M62 142H750" class="sweep-rule"/><text x="54" y="146" text-anchor="end">0</text>
+        <path d="M62 215H750" class="sweep-rule"/><text x="54" y="219" text-anchor="end">0.80</text>
+        <path d="M62 245H750" class="sweep-rule"/><text x="54" y="249" text-anchor="end">0.60</text>
+        <path d="M62 275H750" class="sweep-rule"/><text x="54" y="279" text-anchor="end">0.40</text>
+        <path d="M62 305H750" class="sweep-rule"/><text x="54" y="309" text-anchor="end">0.20</text>
         <path d="M62 335H750" class="sweep-rule"/><text x="54" y="339" text-anchor="end">0</text>
         <text x="406" y="382" text-anchor="middle" class="sweep-axis-title">Examples per prompt</text>
         <rect x="82.4" y="142.0" width="28" height="0.0" fill="#398477"/>
         <path d="M86.4 142h20" stroke="#398477" stroke-width="3"/>
         <text x="96.4" y="354" text-anchor="middle">0</text>
         <rect x="151.2" y="119.1" width="28" height="22.9" fill="#398477"/>
-        <circle cx="160.2" cy="277.9" r="5" fill="#235f66"/>
-        <path d="M170.2 262.5l6 6-6 6-6-6Z" fill="#a85c30"/>
+        <circle cx="160.2" cy="299.3" r="5" fill="#235f66"/>
+        <path d="M170.2 287.4l6 6-6 6-6-6Z" fill="#a85c30"/>
         <text x="165.2" y="354" text-anchor="middle">1</text>
         <rect x="220.0" y="63.6" width="28" height="78.4" fill="#398477"/>
-        <circle cx="229.0" cy="222.2" r="5" fill="#235f66"/>
-        <path d="M239.0 236.9l6 6-6 6-6-6Z" fill="#a85c30"/>
+        <circle cx="229.0" cy="264.5" r="5" fill="#235f66"/>
+        <path d="M239.0 271.5l6 6-6 6-6-6Z" fill="#a85c30"/>
         <text x="234.0" y="354" text-anchor="middle">2</text>
         <rect x="288.8" y="47.3" width="28" height="94.7" fill="#398477"/>
-        <circle cx="297.8" cy="242.4" r="5" fill="#235f66"/>
-        <path d="M307.8 239.6l6 6-6 6-6-6Z" fill="#a85c30"/>
+        <circle cx="297.8" cy="277.1" r="5" fill="#235f66"/>
+        <path d="M307.8 273.2l6 6-6 6-6-6Z" fill="#a85c30"/>
         <text x="302.8" y="354" text-anchor="middle">3</text>
         <rect x="357.6" y="47.3" width="28" height="94.7" fill="#398477"/>
-        <circle cx="366.6" cy="253.4" r="5" fill="#235f66"/>
-        <path d="M376.6 235.7l6 6-6 6-6-6Z" fill="#a85c30"/>
+        <circle cx="366.6" cy="284.0" r="5" fill="#235f66"/>
+        <path d="M376.6 270.7l6 6-6 6-6-6Z" fill="#a85c30"/>
         <text x="371.6" y="354" text-anchor="middle">4</text>
         <rect x="426.4" y="53.8" width="28" height="88.2" fill="#398477"/>
-        <circle cx="435.4" cy="244.4" r="5" fill="#235f66"/>
-        <path d="M445.4 236.1l6 6-6 6-6-6Z" fill="#a85c30"/>
+        <circle cx="435.4" cy="278.4" r="5" fill="#235f66"/>
+        <path d="M445.4 270.9l6 6-6 6-6-6Z" fill="#a85c30"/>
         <text x="440.4" y="354" text-anchor="middle">5</text>
         <rect x="495.2" y="70.1" width="28" height="71.9" fill="#398477"/>
-        <circle cx="504.2" cy="255.9" r="5" fill="#235f66"/>
-        <path d="M514.2 246.0l6 6-6 6-6-6Z" fill="#a85c30"/>
+        <circle cx="504.2" cy="285.5" r="5" fill="#235f66"/>
+        <path d="M514.2 277.1l6 6-6 6-6-6Z" fill="#a85c30"/>
         <text x="509.2" y="354" text-anchor="middle">6</text>
         <rect x="564.0" y="79.9" width="28" height="62.1" fill="#398477"/>
-        <circle cx="573.0" cy="253.0" r="5" fill="#235f66"/>
-        <path d="M583.0 263.3l6 6-6 6-6-6Z" fill="#a85c30"/>
+        <circle cx="573.0" cy="283.8" r="5" fill="#235f66"/>
+        <path d="M583.0 287.9l6 6-6 6-6-6Z" fill="#a85c30"/>
         <text x="578.0" y="354" text-anchor="middle">7</text>
         <rect x="632.8" y="122.4" width="28" height="19.6" fill="#398477"/>
-        <circle cx="641.8" cy="266.8" r="5" fill="#235f66"/>
-        <path d="M651.8 271.6l6 6-6 6-6-6Z" fill="#a85c30"/>
+        <circle cx="641.8" cy="292.4" r="5" fill="#235f66"/>
+        <path d="M651.8 293.1l6 6-6 6-6-6Z" fill="#a85c30"/>
         <text x="646.8" y="354" text-anchor="middle">8</text>
         <rect x="701.6" y="122.4" width="28" height="19.6" fill="#398477"/>
-        <circle cx="710.6" cy="254.0" r="5" fill="#235f66"/>
-        <path d="M720.6 282.3l6 6-6 6-6-6Z" fill="#a85c30"/>
+        <circle cx="710.6" cy="284.4" r="5" fill="#235f66"/>
+        <path d="M720.6 299.8l6 6-6 6-6-6Z" fill="#a85c30"/>
         <text x="715.6" y="354" text-anchor="middle">9</text>
       </svg>
       <div class="pxr-sweep-targets" aria-label="Explore by example count" role="group">
@@ -7236,21 +7343,16 @@
         <button type="button" aria-label="8 examples. 6 of 30 prompts returned a numeric estimate. Model MAE 0.284 · Support-mean MAE 0.239 · Model error 0.045 higher." data-count="8 examples" data-estimates="6 of 30 prompts returned a numeric estimate" data-errors="Model MAE 0.284 · Support-mean MAE 0.239 · Model error 0.045 higher."></button>
         <button type="button" aria-label="9 examples. 2 of 10 prompts returned a numeric estimate. Model MAE 0.337 · Support-mean MAE 0.194 · Model error 0.143 higher." data-count="9 examples" data-estimates="2 of 10 prompts returned a numeric estimate" data-errors="Model MAE 0.337 · Support-mean MAE 0.194 · Model error 0.143 higher."></button>
       </div>
-    </div>
-  </div>
-  <output class="pxr-sweep-readout" aria-live="polite">
-    <strong>Explore an example count</strong>
-    <span>Hover, focus, or tap a column to see its estimates and errors.</span>
-    <span></span>
-  </output>
+  </div></div>
+  <output class="pxr-sweep-readout" aria-live="polite"><strong>Explore an example count</strong><span>Hover, focus, or tap a column to see its estimates and errors.</span><span></span></output>
   <a class="grid-original" href="figures/pxr-example-sweep.png">View original figure</a>
 </div>
 <details class="experiment-detail">
   <summary>Exact sweep results</summary>
   <div class="molecule-grid-scroll" tabindex="0" aria-label="Scrollable PXR sweep results">
-  <table aria-label="OpenADMET PXR example-count sweep, OTel-LLM-32B-IT">
-    <thead><tr><th scope="col">Examples</th><th scope="col">Numeric responses / prompts</th><th scope="col">Unique targets with estimates</th><th scope="col">Model MAE (pEC₅₀)</th><th scope="col">Support-mean MAE (same responses)</th></tr></thead>
-    <tbody>
+    <table aria-label="OpenADMET PXR example-count sweep, OTel-LLM-32B-IT · Featherless">
+      <thead><tr><th scope="col">Examples</th><th scope="col">Numeric responses / prompts</th><th scope="col">Unique targets with estimates</th><th scope="col">Model MAE (pEC₅₀)</th><th scope="col">Support-mean MAE (same responses)</th></tr></thead>
+      <tbody>
       <tr><th scope="row">0</th><td>0 / 10</td><td>0</td><td>—</td><td>—</td></tr>
       <tr><th scope="row">1</th><td>7 / 30</td><td>3</td><td>0.238</td><td>0.277</td></tr>
       <tr><th scope="row">2</th><td>24 / 30</td><td>10</td><td>0.470</td><td>0.384</td></tr>
@@ -7261,10 +7363,11 @@
       <tr><th scope="row">7</th><td>19 / 30</td><td>8</td><td>0.342</td><td>0.274</td></tr>
       <tr><th scope="row">8</th><td>6 / 30</td><td>3</td><td>0.284</td><td>0.239</td></tr>
       <tr><th scope="row">9</th><td>2 / 10</td><td>2</td><td>0.337</td><td>0.194</td></tr>
-    </tbody>
-  </table>
+      </tbody>
+    </table>
   </div>
 </details>
+</div>
 <h2 id="next-steps">Next steps</h2>
 <p>tbd</p>
 <details class="experiment-detail synthetic-appendix" id="appendix">
@@ -7505,20 +7608,27 @@
       row.setAttribute('aria-pressed', String(row.getAttribute('aria-pressed') !== 'true'));
     });
   });
-  const resultsChart = document.querySelector('.pxr-sweep-result');
-  const resultColumns = resultsChart.querySelectorAll('.pxr-sweep-targets button');
-  const [countLabel, estimateLabel, errorLabel] = resultsChart.querySelector('.pxr-sweep-readout').children;
+  const sweepModel = document.querySelector('#pxr-sweep-model');
+  const sweepRuns = document.querySelectorAll('.pxr-sweep-run');
 
-  function showSweepResult(column) {
-    resultColumns.forEach(item => item.classList.toggle('is-current', item === column));
-    countLabel.textContent = column.dataset.count;
-    estimateLabel.textContent = column.dataset.estimates;
-    errorLabel.textContent = column.dataset.errors;
+  function showSweepModel() {
+    sweepRuns.forEach(run => { run.hidden = run.dataset.sweepModel !== sweepModel.value; });
   }
+  sweepModel.addEventListener('change', showSweepModel);
+  showSweepModel();
 
-  resultColumns.forEach(column => {
-    ['pointerenter', 'focus', 'click'].forEach(event => {
-      column.addEventListener(event, () => showSweepResult(column));
+  sweepRuns.forEach(run => {
+    const resultColumns = run.querySelectorAll('.pxr-sweep-targets button');
+    const [countLabel, estimateLabel, errorLabel] = run.querySelector('.pxr-sweep-readout').children;
+    resultColumns.forEach(column => {
+      ['pointerenter', 'focus', 'click'].forEach(event => {
+        column.addEventListener(event, () => {
+          resultColumns.forEach(item => item.classList.toggle('is-current', item === column));
+          countLabel.textContent = column.dataset.count;
+          estimateLabel.textContent = column.dataset.estimates;
+          errorLabel.textContent = column.dataset.errors;
+        });
+      });
     });
   });
 
