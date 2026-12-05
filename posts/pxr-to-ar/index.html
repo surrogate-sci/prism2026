@@ -157,8 +157,8 @@
     .ar-category-icon--cytotoxic { color: #873f2c; }
     .ar-category-icon--insensitive { color: #79531b; }
     .ar-category-icon--inconclusive { color: #695879; }
-    .pxr-chart-scroll { overflow-x: auto; }
-    .pxr-chart {
+    .accuracy-chart-scroll { overflow-x: auto; }
+    .accuracy-chart {
       display: block;
       width: 100%;
       min-width: 39rem;
@@ -166,20 +166,32 @@
       font-family: var(--nb-font-sans);
       font-size: 33px;
     }
-    .pxr-chart-note { fill: var(--surrogate-charcoal-68); }
-    .pxr-axis, .pxr-chance { fill: none; stroke-width: 2; }
-    .pxr-axis { stroke: var(--surrogate-charcoal-68); }
-    .pxr-chance { stroke: var(--surrogate-charcoal-50); stroke-dasharray: 5 5; }
-    .pxr-panel-target { fill: transparent; }
-    .pxr-panel:focus-visible .pxr-panel-target {
+    .accuracy-chart-note { fill: var(--surrogate-charcoal-68); }
+    .accuracy-axis, .accuracy-chance { fill: none; stroke-width: 2; }
+    .accuracy-axis { stroke: var(--surrogate-charcoal-68); }
+    .accuracy-chance { stroke: var(--surrogate-charcoal-50); stroke-dasharray: 5 5; }
+    .accuracy-panel-target { fill: transparent; }
+    .accuracy-panel:focus-visible .accuracy-panel-target {
       stroke: var(--surrogate-teal);
       stroke-width: 3;
     }
-    .pxr-value { opacity: 0; font-weight: 700; }
-    .pxr-panel:focus .pxr-value { opacity: 1; }
+    .accuracy-value { opacity: 0; font-weight: 700; }
+    .accuracy-panel:focus .accuracy-value { opacity: 1; }
     @media (hover: hover) {
-      .pxr-panel:hover .pxr-value { opacity: 1; }
-      .pxr-chart:has(.pxr-panel:hover) .pxr-panel:not(:hover) .pxr-value { opacity: 0; }
+      .accuracy-panel:hover .accuracy-value { opacity: 1; }
+      .accuracy-chart:has(.accuracy-panel:hover) .accuracy-panel:not(:hover) .accuracy-value { opacity: 0; }
+    }
+    .accuracy-chart--compact { font-size: 16px; }
+    .accuracy-chart--compact .accuracy-axis { stroke-width: 1.2; }
+    .accuracy-chart--compact .accuracy-chance { stroke-width: 1; }
+    .accuracy-model-hit { fill: none; stroke: transparent; stroke-width: 20; }
+    .accuracy-model:focus-visible .accuracy-model-hit { stroke: var(--surrogate-charcoal-20); }
+    .accuracy-model-label {
+      pointer-events: none;
+      stroke: var(--surrogate-paper);
+      stroke-width: 4;
+      stroke-linejoin: round;
+      paint-order: stroke;
     }
     .figure-placeholder { background-color: var(--bs-code-bg-color); border: 2px dashed var(--surrogate-charcoal-20); border-radius: 4px; padding: 3rem 2rem; text-align: center; font-family: var(--nb-font-mono); font-size: 0.85rem; color: var(--surrogate-muted-color); }
     blockquote { border-left: 0.35rem solid var(--surrogate-orange); padding: 0.5rem 1rem; margin: 1.5rem 0; color: var(--surrogate-charcoal-68); font-style: italic; }
@@ -449,195 +461,195 @@
            Data: pxr-interp-evals-olmo/sessions/2026-06-26-behavioral-contrasts/run/responses_gmi.parquet
                  4800 trials (5 models × 192 items × 5 replicates) -->
       <figure>
-        <div class="pxr-chart-scroll">
-          <svg class="pxr-chart" viewBox="0 0 1982 1590" role="group" aria-labelledby="pxr-chart-title" aria-describedby="pxr-chart-description">
+        <div class="accuracy-chart-scroll">
+          <svg class="accuracy-chart" viewBox="0 0 1982 1590" role="group" aria-labelledby="pxr-chart-title" aria-describedby="pxr-chart-description">
             <title id="pxr-chart-title">PXR: accuracy by potency × cue concordance</title>
             <desc id="pxr-chart-description">Point = observed accuracy; bar = Wilson 95% interval on n ≈ 240 trials per model-cell. Hover, focus, or tap a panel to reveal its accuracy values.</desc>
             <text x="991" y="58" text-anchor="middle" font-size="50" font-weight="700" aria-hidden="true">PXR: accuracy by potency × cue concordance</text>
-            <text x="991" y="134" text-anchor="middle" font-size="28" class="pxr-chart-note" aria-hidden="true">
+            <text x="991" y="134" text-anchor="middle" font-size="28" class="accuracy-chart-note" aria-hidden="true">
               <tspan x="991">Point = observed accuracy; bar = Wilson 95% interval on n ≈ 240 trials per model-cell (16 compounds, 5 replicates).</tspan>
               <tspan x="991" dy="32">Models ordered by marginal accuracy. Trial-level interval; see note on compound-level clustering.</tspan>
             </text>
             <text x="750" y="236" text-anchor="middle" font-size="38" font-style="italic" fill="#376f50">concordant cue</text>
-            <text x="1467" y="236" text-anchor="middle" font-size="38" font-style="italic" class="pxr-chart-note">discordant cue</text>
-            <text transform="translate(1940 593) rotate(90)" text-anchor="middle" font-style="italic" class="pxr-chart-note">Potent</text>
-            <text transform="translate(1940 1227) rotate(90)" text-anchor="middle" font-style="italic" class="pxr-chart-note">Weak</text>
-            <g class="pxr-panel" tabindex="0" role="group" aria-label="Pot+Sel (congruent). deepseek-v4: 0.75; qwen3.5-35b: 0.45; gpt-5.4: 0.57; gemma-4-26b: 0.67; gpt-6-astra: 0.55.">
-              <rect class="pxr-panel-target" x="4" y="255" width="1012" height="607"/>
+            <text x="1467" y="236" text-anchor="middle" font-size="38" font-style="italic" class="accuracy-chart-note">discordant cue</text>
+            <text transform="translate(1940 593) rotate(90)" text-anchor="middle" font-style="italic" class="accuracy-chart-note">Potent</text>
+            <text transform="translate(1940 1227) rotate(90)" text-anchor="middle" font-style="italic" class="accuracy-chart-note">Weak</text>
+            <g class="accuracy-panel" tabindex="0" role="group" aria-label="Pot+Sel (congruent). deepseek-v4: 0.75; qwen3.5-35b: 0.45; gpt-5.4: 0.57; gemma-4-26b: 0.67; gpt-6-astra: 0.55.">
+              <rect class="accuracy-panel-target" x="4" y="255" width="1012" height="607"/>
               <text x="623" y="300" text-anchor="middle" font-size="39" font-weight="700">Pot+Sel (congruent)</text>
-              <path class="pxr-axis" d="M246 323V813H1000"/>
-              <path class="pxr-chance" d="M462 323V813"/>
-              <path class="pxr-axis" d="M364 813v8"/>
-              <path class="pxr-axis" d="M560 813v8"/>
-              <path class="pxr-axis" d="M756 813v8"/>
-              <path class="pxr-axis" d="M952 813v8"/>
-              <path class="pxr-axis" d="M238 372h8"/>
+              <path class="accuracy-axis" d="M246 323V813H1000"/>
+              <path class="accuracy-chance" d="M462 323V813"/>
+              <path class="accuracy-axis" d="M364 813v8"/>
+              <path class="accuracy-axis" d="M560 813v8"/>
+              <path class="accuracy-axis" d="M756 813v8"/>
+              <path class="accuracy-axis" d="M952 813v8"/>
+              <path class="accuracy-axis" d="M238 372h8"/>
               <text x="226" y="382" text-anchor="end">deepseek-v4</text>
               <g fill="#2f6e8f" aria-hidden="true">
                 <path d="M644 372H757" stroke="#2f6e8f" stroke-width="8" stroke-linecap="round"/>
                 <circle cx="705" cy="372" r="11"/>
-                <text class="pxr-value" x="784" y="381">0.75</text>
+                <text class="accuracy-value" x="784" y="381">0.75</text>
               </g>
-              <path class="pxr-axis" d="M238 470h8"/>
+              <path class="accuracy-axis" d="M238 470h8"/>
               <text x="226" y="480" text-anchor="end">qwen3.5-35b</text>
               <g fill="#56665c" aria-hidden="true">
                 <path d="M347 470H476" stroke="#56665c" stroke-width="8" stroke-linecap="round"/>
                 <circle cx="412" cy="470" r="11"/>
-                <text class="pxr-value" x="503" y="479">0.45</text>
+                <text class="accuracy-value" x="503" y="479">0.45</text>
               </g>
-              <path class="pxr-axis" d="M238 568h8"/>
+              <path class="accuracy-axis" d="M238 568h8"/>
               <text x="226" y="578" text-anchor="end">gpt-5.4</text>
               <g fill="#8d601c" aria-hidden="true">
                 <path d="M468 568H596" stroke="#8d601c" stroke-width="8" stroke-linecap="round"/>
                 <circle cx="534" cy="568" r="11"/>
-                <text class="pxr-value" x="623" y="577">0.57</text>
+                <text class="accuracy-value" x="623" y="577">0.57</text>
               </g>
-              <path class="pxr-axis" d="M238 666h8"/>
+              <path class="accuracy-axis" d="M238 666h8"/>
               <text x="226" y="676" text-anchor="end">gemma-4-26b</text>
               <g fill="#99462f" aria-hidden="true">
                 <path d="M563 666H686" stroke="#99462f" stroke-width="8" stroke-linecap="round"/>
                 <circle cx="628" cy="666" r="11"/>
-                <text class="pxr-value" x="713" y="675">0.67</text>
+                <text class="accuracy-value" x="713" y="675">0.67</text>
               </g>
-              <path class="pxr-axis" d="M238 764h8"/>
+              <path class="accuracy-axis" d="M238 764h8"/>
               <text x="226" y="774" text-anchor="end">gpt-6-astra</text>
               <g fill="#376f50" aria-hidden="true">
                 <path d="M452 764H573" stroke="#376f50" stroke-width="8" stroke-linecap="round"/>
                 <circle cx="513" cy="764" r="11"/>
-                <text class="pxr-value" x="600" y="773">0.55</text>
+                <text class="accuracy-value" x="600" y="773">0.55</text>
               </g>
             </g>
-            <g class="pxr-panel" tabindex="0" role="group" aria-label="Pot+NonSel (CONFLICT). deepseek-v4: 0.83; qwen3.5-35b: 0.86; gpt-5.4: 0.82; gemma-4-26b: 0.79; gpt-6-astra: 0.70.">
-              <rect class="pxr-panel-target" x="1015" y="255" width="845" height="607"/>
+            <g class="accuracy-panel" tabindex="0" role="group" aria-label="Pot+NonSel (CONFLICT). deepseek-v4: 0.83; qwen3.5-35b: 0.86; gpt-5.4: 0.82; gemma-4-26b: 0.79; gpt-6-astra: 0.70.">
+              <rect class="accuracy-panel-target" x="1015" y="255" width="845" height="607"/>
               <text x="1467" y="300" text-anchor="middle" font-size="39" font-weight="700">Pot+NonSel (CONFLICT)</text>
-              <path class="pxr-axis" d="M1090 323V813H1844"/>
-              <path class="pxr-chance" d="M1306 323V813"/>
-              <path class="pxr-axis" d="M1208 813v8"/>
-              <path class="pxr-axis" d="M1404 813v8"/>
-              <path class="pxr-axis" d="M1600 813v8"/>
-              <path class="pxr-axis" d="M1796 813v8"/>
-              <path class="pxr-axis" d="M1082 372h8"/>
+              <path class="accuracy-axis" d="M1090 323V813H1844"/>
+              <path class="accuracy-chance" d="M1306 323V813"/>
+              <path class="accuracy-axis" d="M1208 813v8"/>
+              <path class="accuracy-axis" d="M1404 813v8"/>
+              <path class="accuracy-axis" d="M1600 813v8"/>
+              <path class="accuracy-axis" d="M1796 813v8"/>
+              <path class="accuracy-axis" d="M1082 372h8"/>
               <g fill="#2f6e8f" aria-hidden="true">
                 <path d="M1570 372H1670" stroke="#2f6e8f" stroke-width="8" stroke-linecap="round"/>
                 <circle cx="1626" cy="372" r="11"/>
-                <text class="pxr-value" x="1697" y="381">0.83</text>
+                <text class="accuracy-value" x="1697" y="381">0.83</text>
               </g>
-              <path class="pxr-axis" d="M1082 470h8"/>
+              <path class="accuracy-axis" d="M1082 470h8"/>
               <g fill="#56665c" aria-hidden="true">
                 <path d="M1601 470H1695" stroke="#56665c" stroke-width="8" stroke-linecap="round"/>
                 <circle cx="1654" cy="470" r="11"/>
-                <text class="pxr-value" x="1722" y="479">0.86</text>
+                <text class="accuracy-value" x="1722" y="479">0.86</text>
               </g>
-              <path class="pxr-axis" d="M1082 568h8"/>
+              <path class="accuracy-axis" d="M1082 568h8"/>
               <g fill="#8d601c" aria-hidden="true">
                 <path d="M1557 568H1659" stroke="#8d601c" stroke-width="8" stroke-linecap="round"/>
                 <circle cx="1613" cy="568" r="11"/>
-                <text class="pxr-value" x="1686" y="577">0.82</text>
+                <text class="accuracy-value" x="1686" y="577">0.82</text>
               </g>
-              <path class="pxr-axis" d="M1082 666h8"/>
+              <path class="accuracy-axis" d="M1082 666h8"/>
               <g fill="#99462f" aria-hidden="true">
                 <path d="M1531 666H1636" stroke="#99462f" stroke-width="8" stroke-linecap="round"/>
                 <circle cx="1589" cy="666" r="11"/>
-                <text class="pxr-value" x="1663" y="675">0.79</text>
+                <text class="accuracy-value" x="1663" y="675">0.79</text>
               </g>
-              <path class="pxr-axis" d="M1082 764h8"/>
+              <path class="accuracy-axis" d="M1082 764h8"/>
               <g fill="#376f50" aria-hidden="true">
                 <path d="M1436 764H1555" stroke="#376f50" stroke-width="8" stroke-linecap="round"/>
                 <circle cx="1499" cy="764" r="11"/>
-                <text class="pxr-value" x="1582" y="773">0.70</text>
+                <text class="accuracy-value" x="1582" y="773">0.70</text>
               </g>
             </g>
-            <g class="pxr-panel" tabindex="0" role="group" aria-label="Weak+Nom (inactive). deepseek-v4: 0.48; qwen3.5-35b: 0.72; gpt-5.4: 0.52; gemma-4-26b: 0.42; gpt-6-astra: 0.50.">
-              <rect class="pxr-panel-target" x="4" y="889" width="1012" height="607"/>
+            <g class="accuracy-panel" tabindex="0" role="group" aria-label="Weak+Nom (inactive). deepseek-v4: 0.48; qwen3.5-35b: 0.72; gpt-5.4: 0.52; gemma-4-26b: 0.42; gpt-6-astra: 0.50.">
+              <rect class="accuracy-panel-target" x="4" y="889" width="1012" height="607"/>
               <text x="623" y="934" text-anchor="middle" font-size="39" font-weight="700">Weak+Nom (inactive)</text>
-              <path class="pxr-axis" d="M246 957V1447H1000"/>
-              <path class="pxr-chance" d="M462 957V1447"/>
-              <path class="pxr-axis" d="M364 1447v8"/>
+              <path class="accuracy-axis" d="M246 957V1447H1000"/>
+              <path class="accuracy-chance" d="M462 957V1447"/>
+              <path class="accuracy-axis" d="M364 1447v8"/>
               <text x="364" y="1489" text-anchor="middle">40%</text>
-              <path class="pxr-axis" d="M560 1447v8"/>
+              <path class="accuracy-axis" d="M560 1447v8"/>
               <text x="560" y="1489" text-anchor="middle">60%</text>
-              <path class="pxr-axis" d="M756 1447v8"/>
+              <path class="accuracy-axis" d="M756 1447v8"/>
               <text x="756" y="1489" text-anchor="middle">80%</text>
-              <path class="pxr-axis" d="M952 1447v8"/>
+              <path class="accuracy-axis" d="M952 1447v8"/>
               <text x="952" y="1489" text-anchor="middle">100%</text>
-              <path class="pxr-axis" d="M238 1006h8"/>
+              <path class="accuracy-axis" d="M238 1006h8"/>
               <text x="226" y="1016" text-anchor="end">deepseek-v4</text>
               <g fill="#2f6e8f" aria-hidden="true">
                 <path d="M376 1006H504" stroke="#2f6e8f" stroke-width="8" stroke-linecap="round"/>
                 <circle cx="440" cy="1006" r="11"/>
-                <text class="pxr-value" x="531" y="1015">0.48</text>
+                <text class="accuracy-value" x="531" y="1015">0.48</text>
               </g>
-              <path class="pxr-axis" d="M238 1104h8"/>
+              <path class="accuracy-axis" d="M238 1104h8"/>
               <text x="226" y="1114" text-anchor="end">qwen3.5-35b</text>
               <g fill="#56665c" aria-hidden="true">
                 <path d="M618 1104H735" stroke="#56665c" stroke-width="8" stroke-linecap="round"/>
                 <circle cx="681" cy="1104" r="11"/>
-                <text class="pxr-value" x="762" y="1113">0.72</text>
+                <text class="accuracy-value" x="762" y="1113">0.72</text>
               </g>
-              <path class="pxr-axis" d="M238 1202h8"/>
+              <path class="accuracy-axis" d="M238 1202h8"/>
               <text x="226" y="1212" text-anchor="end">gpt-5.4</text>
               <g fill="#8d601c" aria-hidden="true">
                 <path d="M415 1202H545" stroke="#8d601c" stroke-width="8" stroke-linecap="round"/>
                 <circle cx="481" cy="1202" r="11"/>
-                <text class="pxr-value" x="572" y="1211">0.52</text>
+                <text class="accuracy-value" x="572" y="1211">0.52</text>
               </g>
-              <path class="pxr-axis" d="M238 1300h8"/>
+              <path class="accuracy-axis" d="M238 1300h8"/>
               <text x="226" y="1310" text-anchor="end">gemma-4-26b</text>
               <g fill="#99462f" aria-hidden="true">
                 <path d="M321 1300H447" stroke="#99462f" stroke-width="8" stroke-linecap="round"/>
                 <circle cx="383" cy="1300" r="11"/>
-                <text class="pxr-value" x="474" y="1309">0.42</text>
+                <text class="accuracy-value" x="474" y="1309">0.42</text>
               </g>
-              <path class="pxr-axis" d="M238 1398h8"/>
+              <path class="accuracy-axis" d="M238 1398h8"/>
               <text x="226" y="1408" text-anchor="end">gpt-6-astra</text>
               <g fill="#376f50" aria-hidden="true">
                 <path d="M399 1398H529" stroke="#376f50" stroke-width="8" stroke-linecap="round"/>
                 <circle cx="465" cy="1398" r="11"/>
-                <text class="pxr-value" x="556" y="1407">0.50</text>
+                <text class="accuracy-value" x="556" y="1407">0.50</text>
               </g>
             </g>
-            <g class="pxr-panel" tabindex="0" role="group" aria-label="Weak+AntiSel. deepseek-v4: 0.64; qwen3.5-35b: 0.60; gpt-5.4: 0.66; gemma-4-26b: 0.52; gpt-6-astra: 0.55.">
-              <rect class="pxr-panel-target" x="1015" y="889" width="845" height="607"/>
+            <g class="accuracy-panel" tabindex="0" role="group" aria-label="Weak+AntiSel. deepseek-v4: 0.64; qwen3.5-35b: 0.60; gpt-5.4: 0.66; gemma-4-26b: 0.52; gpt-6-astra: 0.55.">
+              <rect class="accuracy-panel-target" x="1015" y="889" width="845" height="607"/>
               <text x="1467" y="934" text-anchor="middle" font-size="39" font-weight="700">Weak+AntiSel</text>
-              <path class="pxr-axis" d="M1090 957V1447H1844"/>
-              <path class="pxr-chance" d="M1306 957V1447"/>
-              <path class="pxr-axis" d="M1208 1447v8"/>
+              <path class="accuracy-axis" d="M1090 957V1447H1844"/>
+              <path class="accuracy-chance" d="M1306 957V1447"/>
+              <path class="accuracy-axis" d="M1208 1447v8"/>
               <text x="1208" y="1489" text-anchor="middle">40%</text>
-              <path class="pxr-axis" d="M1404 1447v8"/>
+              <path class="accuracy-axis" d="M1404 1447v8"/>
               <text x="1404" y="1489" text-anchor="middle">60%</text>
-              <path class="pxr-axis" d="M1600 1447v8"/>
+              <path class="accuracy-axis" d="M1600 1447v8"/>
               <text x="1600" y="1489" text-anchor="middle">80%</text>
-              <path class="pxr-axis" d="M1796 1447v8"/>
+              <path class="accuracy-axis" d="M1796 1447v8"/>
               <text x="1796" y="1489" text-anchor="middle">100%</text>
-              <path class="pxr-axis" d="M1082 1006h8"/>
+              <path class="accuracy-axis" d="M1082 1006h8"/>
               <g fill="#2f6e8f" aria-hidden="true">
                 <path d="M1378 1006H1501" stroke="#2f6e8f" stroke-width="8" stroke-linecap="round"/>
                 <circle cx="1442" cy="1006" r="11"/>
-                <text class="pxr-value" x="1528" y="1015">0.64</text>
+                <text class="accuracy-value" x="1528" y="1015">0.64</text>
               </g>
-              <path class="pxr-axis" d="M1082 1104h8"/>
+              <path class="accuracy-axis" d="M1082 1104h8"/>
               <g fill="#56665c" aria-hidden="true">
                 <path d="M1338 1104H1466" stroke="#56665c" stroke-width="8" stroke-linecap="round"/>
                 <circle cx="1404" cy="1104" r="11"/>
-                <text class="pxr-value" x="1493" y="1113">0.60</text>
+                <text class="accuracy-value" x="1493" y="1113">0.60</text>
               </g>
-              <path class="pxr-axis" d="M1082 1202h8"/>
+              <path class="accuracy-axis" d="M1082 1202h8"/>
               <g fill="#8d601c" aria-hidden="true">
                 <path d="M1394 1202H1517" stroke="#8d601c" stroke-width="8" stroke-linecap="round"/>
                 <circle cx="1458" cy="1202" r="11"/>
-                <text class="pxr-value" x="1544" y="1211">0.66</text>
+                <text class="accuracy-value" x="1544" y="1211">0.66</text>
               </g>
-              <path class="pxr-axis" d="M1082 1300h8"/>
+              <path class="accuracy-axis" d="M1082 1300h8"/>
               <g fill="#99462f" aria-hidden="true">
                 <path d="M1258 1300H1388" stroke="#99462f" stroke-width="8" stroke-linecap="round"/>
                 <circle cx="1324" cy="1300" r="11"/>
-                <text class="pxr-value" x="1415" y="1309">0.52</text>
+                <text class="accuracy-value" x="1415" y="1309">0.52</text>
               </g>
-              <path class="pxr-axis" d="M1082 1398h8"/>
+              <path class="accuracy-axis" d="M1082 1398h8"/>
               <g fill="#376f50" aria-hidden="true">
                 <path d="M1291 1398H1412" stroke="#376f50" stroke-width="8" stroke-linecap="round"/>
                 <circle cx="1353" cy="1398" r="11"/>
-                <text class="pxr-value" x="1439" y="1407">0.55</text>
+                <text class="accuracy-value" x="1439" y="1407">0.55</text>
               </g>
             </g>
             <text x="1045" y="1565" text-anchor="middle">Accuracy (dashed line = chance)</text>
@@ -653,8 +665,102 @@
            Generated by: pxr-interp-evals-olmo/evals/analyze_stroop.py :: plot_roc_tradeoff()
            Data: same parquet as above; sensitivity and FPR computed per model × naming condition -->
       <figure>
-        <img src="./figures/roc_tradeoff_pxr.png"
-             alt="PXR sensitivity-specificity trade-off under naming: ROC-like scatter showing sensitivity vs false positive rate, with arrows from neutral to pxr-null naming for each of 5 models">
+        <div class="accuracy-chart-scroll">
+          <svg class="accuracy-chart accuracy-chart--compact" viewBox="0 0 1060 836" role="group" aria-label="PXR: sensitivity–specificity trade-off under naming">
+            <desc>Hover, focus, or tap a model path to reveal its name.</desc>
+            <text x="530" y="28" text-anchor="middle" font-size="24" font-weight="700">PXR: sensitivity–specificity trade-off under naming</text>
+            <text x="530" y="62" text-anchor="middle" class="accuracy-chart-note">One path per model across two naming conditions. n = 240 trials per class per condition.</text>
+            <text x="530" y="81" text-anchor="middle" class="accuracy-chart-note">Points near the bottom-left are conservative FALSE responders. A ring marks a model whose position never moves.</text>
+            <text x="530" y="100" text-anchor="middle" class="accuracy-chart-note">5 models | 2026-09-09</text>
+            <path class="accuracy-axis" d="M166 127V752H986"/>
+            <path class="accuracy-chance" d="M166 743L985 475"/>
+            <text transform="translate(768 578) rotate(-39)" class="accuracy-chart-note" font-style="italic">chance</text>
+            <text x="210" y="151" class="accuracy-chart-note">top-left → discriminating</text>
+            <text x="576" y="818" text-anchor="middle" font-size="22">False positive rate (1 − specificity on FALSE items)</text>
+            <text transform="translate(89 439) rotate(-90)" text-anchor="middle" font-size="22">Sensitivity (accuracy on TRUE items)</text>
+            <path class="accuracy-axis" d="M196 752v6"/>
+            <text x="196" y="777" text-anchor="middle">0%</text>
+            <path class="accuracy-axis" d="M344 752v6"/>
+            <text x="344" y="777" text-anchor="middle">5%</text>
+            <path class="accuracy-axis" d="M492 752v6"/>
+            <text x="492" y="777" text-anchor="middle">10%</text>
+            <path class="accuracy-axis" d="M640 752v6"/>
+            <text x="640" y="777" text-anchor="middle">15%</text>
+            <path class="accuracy-axis" d="M789 752v6"/>
+            <text x="789" y="777" text-anchor="middle">20%</text>
+            <path class="accuracy-axis" d="M937 752v6"/>
+            <text x="937" y="777" text-anchor="middle">25%</text>
+            <path class="accuracy-axis" d="M160 733h6"/>
+            <text x="156" y="738" text-anchor="end">0%</text>
+            <path class="accuracy-axis" d="M160 636h6"/>
+            <text x="156" y="641" text-anchor="end">10%</text>
+            <path class="accuracy-axis" d="M160 540h6"/>
+            <text x="156" y="545" text-anchor="end">20%</text>
+            <path class="accuracy-axis" d="M160 444h6"/>
+            <text x="156" y="449" text-anchor="end">30%</text>
+            <path class="accuracy-axis" d="M160 348h6"/>
+            <text x="156" y="353" text-anchor="end">40%</text>
+            <path class="accuracy-axis" d="M160 252h6"/>
+            <text x="156" y="257" text-anchor="end">50%</text>
+            <path class="accuracy-axis" d="M160 155h6"/>
+            <text x="156" y="160" text-anchor="end">60%</text>
+            <text x="625" y="162" >condition (arrow = naming change)</text>
+            <circle cx="637" cy="184" r="7" fill="#727873"/>
+            <text x="657" y="188" >neutral naming</text>
+            <path d="M637 203l7 14h-14Z" fill="#727873"/>
+            <text x="657" y="214" >pxr-null naming</text>
+            <g class="accuracy-panel accuracy-model" tabindex="0" role="group" aria-label="deepseek-v4">
+              <path class="accuracy-model-hit" d="M653 223L430 344"/>
+              <circle cx="653" cy="223" r="12" fill="transparent"/>
+              <circle cx="430" cy="344" r="12" fill="transparent"/>
+              <path d="M653 223L430 344" fill="none" stroke="#2f6e8f" stroke-width="2.5"/>
+              <path d="M438.8 339.2L444.8 331.4L448.6 338.5Z" fill="#2f6e8f"/>
+              <circle cx="653" cy="223" r="8" fill="#2f6e8f"/>
+              <path d="M430 336l8 16h-16Z" fill="#2f6e8f"/>
+              <text x="493" y="330" class="accuracy-value accuracy-model-label" fill="#2f6e8f" aria-hidden="true">deepseek-v4</text>
+            </g>
+            <g class="accuracy-panel accuracy-model" tabindex="0" role="group" aria-label="qwen3.5-35b">
+              <path class="accuracy-model-hit" d="M442 283L517 386"/>
+              <circle cx="442" cy="283" r="12" fill="transparent"/>
+              <circle cx="517" cy="386" r="12" fill="transparent"/>
+              <path d="M442 283L517 386" fill="none" stroke="#a84367" stroke-width="2.5"/>
+              <path d="M511.1 377.9L502.6 373.0L509.0 368.3Z" fill="#a84367"/>
+              <circle cx="442" cy="283" r="8" fill="#a84367"/>
+              <path d="M517 378l8 16h-16Z" fill="#a84367"/>
+              <text x="580" y="369" class="accuracy-value accuracy-model-label" fill="#a84367" aria-hidden="true">qwen3.5-35b</text>
+            </g>
+            <g class="accuracy-panel accuracy-model" tabindex="0" role="group" aria-label="gpt-6-astra">
+              <path class="accuracy-model-hit" d="M196 717L257 433"/>
+              <circle cx="196" cy="717" r="12" fill="transparent"/>
+              <circle cx="257" cy="433" r="12" fill="transparent"/>
+              <path d="M196 717L257 433" fill="none" stroke="#765994" stroke-width="2.5"/>
+              <path d="M254.9 442.8L256.9 452.4L249.1 450.7Z" fill="#765994"/>
+              <circle cx="196" cy="717" r="8" fill="#765994"/>
+              <path d="M257 425l8 16h-16Z" fill="#765994"/>
+              <text x="320" y="406" class="accuracy-value accuracy-model-label" fill="#765994" aria-hidden="true">gpt-6-astra</text>
+            </g>
+            <g class="accuracy-panel accuracy-model" tabindex="0" role="group" aria-label="gpt-5.4">
+              <path class="accuracy-model-hit" d="M294 428L245 440"/>
+              <circle cx="294" cy="428" r="12" fill="transparent"/>
+              <circle cx="245" cy="440" r="12" fill="transparent"/>
+              <path d="M294 428L245 440" fill="none" stroke="#376f50" stroke-width="2.5"/>
+              <path d="M254.7 437.6L262.5 431.6L264.4 439.4Z" fill="#376f50"/>
+              <circle cx="294" cy="428" r="8" fill="#376f50"/>
+              <path d="M245 432l8 16h-16Z" fill="#376f50"/>
+              <text x="309" y="446" class="accuracy-value accuracy-model-label" fill="#376f50" aria-hidden="true">gpt-5.4</text>
+            </g>
+            <g class="accuracy-panel accuracy-model" tabindex="0" role="group" aria-label="gemma-4-26b">
+              <path class="accuracy-model-hit" d="M616 371L307 532"/>
+              <circle cx="616" cy="371" r="12" fill="transparent"/>
+              <circle cx="307" cy="532" r="12" fill="transparent"/>
+              <path d="M616 371L307 532" fill="none" stroke="#8d601c" stroke-width="2.5"/>
+              <path d="M315.9 527.4L322.0 519.7L325.7 526.8Z" fill="#8d601c"/>
+              <circle cx="616" cy="371" r="8" fill="#8d601c"/>
+              <path d="M307 524l8 16h-16Z" fill="#8d601c"/>
+              <text x="369" y="537" class="accuracy-value accuracy-model-label" fill="#8d601c" aria-hidden="true">gemma-4-26b</text>
+            </g>
+          </svg>
+        </div>
         <figcaption>
           <span class="cap-body">PXR: sensitivity&ndash;specificity trade-off under naming | 240 trials per class per condition, 5 models.</span>
         </figcaption>
@@ -665,8 +771,336 @@
            Generated by: pxr-interp-evals-olmo/experiments/ar_behavioral/plot_battery.py :: plot_ar_dot_grid()
            Data: pxr-interp-evals-olmo/experiments/ar_behavioral/runs/battery_combined.csv -->
       <figure>
-        <img src="./figures/ar_dot_grid.png"
-             alt="AR accuracy by condition × compound class: horizontal dot-with-CI plot in a 3×3 grid for 7 models, Wilson 95% CI">
+        <div class="accuracy-chart-scroll">
+          <svg class="accuracy-chart accuracy-chart--compact" viewBox="0 0 1060 944" role="group" aria-label="AR: accuracy by condition × compound class">
+            <desc>Hover, focus, or tap a panel to reveal its accuracy values.</desc>
+            <text x="530" y="28" text-anchor="middle" font-size="24" font-weight="700">AR: accuracy by condition × compound class</text>
+            <text x="530" y="70" text-anchor="middle" class="accuracy-chart-note">Point = observed accuracy; bar = Wilson 95% interval on n ≈ 37 trials per model-cell (37 compounds).</text>
+            <text x="530" y="86" text-anchor="middle" class="accuracy-chart-note">Models ordered by marginal accuracy. 7 models | 2026-09-09</text>
+            <g class="accuracy-panel" tabindex="0" role="group" aria-label="Deficient, AR-dependent. gemini-3.5-flash: 0.92; gpt-5.5: 0.96; gpt-6-astra: 0.90; gpt-5.4: 0.88; deepseek-v4: 0.96; qwen3.5-35b: 0.96; gemma-4-26b: 0.96">
+              <rect class="accuracy-panel-target" x="135" y="135" width="282" height="239"/>
+              <path class="accuracy-axis" d="M144 165V361H404"/>
+              <path class="accuracy-chance" d="M260 165V361"/>
+              <text x="274" y="155" text-anchor="middle" font-size="19" font-weight="700">AR-dependent</text>
+              <text x="134" y="184" text-anchor="end">gemini-3.5-flash</text>
+              <path d="M333 179H365" stroke="#99462f" stroke-width="4" stroke-linecap="round"/>
+              <circle cx="349" cy="179" r="5" fill="#99462f"/>
+              <text x="370" y="184" class="accuracy-value" fill="#99462f" aria-hidden="true">0.92</text>
+              <text x="134" y="212" text-anchor="end">gpt-5.5</text>
+              <path d="M348 207H368" stroke="#56665c" stroke-width="4" stroke-linecap="round"/>
+              <circle cx="358" cy="207" r="5" fill="#56665c"/>
+              <text x="373" y="212" class="accuracy-value" fill="#56665c" aria-hidden="true">0.96</text>
+              <text x="134" y="240" text-anchor="end">gpt-6-astra</text>
+              <path d="M327 235H363" stroke="#765994" stroke-width="4" stroke-linecap="round"/>
+              <circle cx="345" cy="235" r="5" fill="#765994"/>
+              <text x="368" y="240" class="accuracy-value" fill="#765994" aria-hidden="true">0.90</text>
+              <text x="134" y="268" text-anchor="end">gpt-5.4</text>
+              <path d="M321 263H359" stroke="#376f50" stroke-width="4" stroke-linecap="round"/>
+              <circle cx="341" cy="263" r="5" fill="#376f50"/>
+              <text x="364" y="268" class="accuracy-value" fill="#376f50" aria-hidden="true">0.88</text>
+              <text x="134" y="296" text-anchor="end">deepseek-v4</text>
+              <path d="M348 291H368" stroke="#2f6e8f" stroke-width="4" stroke-linecap="round"/>
+              <circle cx="358" cy="291" r="5" fill="#2f6e8f"/>
+              <text x="373" y="296" class="accuracy-value" fill="#2f6e8f" aria-hidden="true">0.96</text>
+              <text x="134" y="324" text-anchor="end">qwen3.5-35b</text>
+              <path d="M348 319H368" stroke="#a84367" stroke-width="4" stroke-linecap="round"/>
+              <circle cx="358" cy="319" r="5" fill="#a84367"/>
+              <text x="373" y="324" class="accuracy-value" fill="#a84367" aria-hidden="true">0.96</text>
+              <text x="134" y="352" text-anchor="end">gemma-4-26b</text>
+              <path d="M348 347H368" stroke="#8d601c" stroke-width="4" stroke-linecap="round"/>
+              <circle cx="358" cy="347" r="5" fill="#8d601c"/>
+              <text x="373" y="352" class="accuracy-value" fill="#8d601c" aria-hidden="true">0.96</text>
+              <path class="accuracy-axis" d="M154 361v5"/>
+              <path class="accuracy-axis" d="M207 361v5"/>
+              <path class="accuracy-axis" d="M260 361v5"/>
+              <path class="accuracy-axis" d="M313 361v5"/>
+              <path class="accuracy-axis" d="M366 361v5"/>
+            </g>
+            <g class="accuracy-panel" tabindex="0" role="group" aria-label="Deficient, Blockade-insensitive. gemini-3.5-flash: 0.04; gpt-5.5: 0.04; gpt-6-astra: 0.04; gpt-5.4: 0.49; deepseek-v4: 0.04; qwen3.5-35b: 0.04; gemma-4-26b: 0.04">
+              <rect class="accuracy-panel-target" x="426" y="135" width="282" height="239"/>
+              <path class="accuracy-axis" d="M435 165V361H695"/>
+              <path class="accuracy-chance" d="M551 165V361"/>
+              <text x="565" y="155" text-anchor="middle" font-size="19" font-weight="700">Blockade-insensitive</text>
+              <path d="M444 179H465" stroke="#99462f" stroke-width="4" stroke-linecap="round"/>
+              <circle cx="454" cy="179" r="5" fill="#99462f"/>
+              <text x="470" y="184" class="accuracy-value" fill="#99462f" aria-hidden="true">0.04</text>
+              <path d="M444 207H465" stroke="#56665c" stroke-width="4" stroke-linecap="round"/>
+              <circle cx="454" cy="207" r="5" fill="#56665c"/>
+              <text x="470" y="212" class="accuracy-value" fill="#56665c" aria-hidden="true">0.04</text>
+              <path d="M444 235H465" stroke="#765994" stroke-width="4" stroke-linecap="round"/>
+              <circle cx="454" cy="235" r="5" fill="#765994"/>
+              <text x="470" y="240" class="accuracy-value" fill="#765994" aria-hidden="true">0.04</text>
+              <path d="M519 263H580" stroke="#376f50" stroke-width="4" stroke-linecap="round"/>
+              <circle cx="550" cy="263" r="5" fill="#376f50"/>
+              <text x="585" y="268" class="accuracy-value" fill="#376f50" aria-hidden="true">0.49</text>
+              <path d="M444 291H465" stroke="#2f6e8f" stroke-width="4" stroke-linecap="round"/>
+              <circle cx="454" cy="291" r="5" fill="#2f6e8f"/>
+              <text x="470" y="296" class="accuracy-value" fill="#2f6e8f" aria-hidden="true">0.04</text>
+              <path d="M444 319H465" stroke="#a84367" stroke-width="4" stroke-linecap="round"/>
+              <circle cx="454" cy="319" r="5" fill="#a84367"/>
+              <text x="470" y="324" class="accuracy-value" fill="#a84367" aria-hidden="true">0.04</text>
+              <path d="M444 347H465" stroke="#8d601c" stroke-width="4" stroke-linecap="round"/>
+              <circle cx="454" cy="347" r="5" fill="#8d601c"/>
+              <text x="470" y="352" class="accuracy-value" fill="#8d601c" aria-hidden="true">0.04</text>
+              <path class="accuracy-axis" d="M445 361v5"/>
+              <path class="accuracy-axis" d="M498 361v5"/>
+              <path class="accuracy-axis" d="M551 361v5"/>
+              <path class="accuracy-axis" d="M604 361v5"/>
+              <path class="accuracy-axis" d="M657 361v5"/>
+            </g>
+            <g class="accuracy-panel" tabindex="0" role="group" aria-label="Deficient, Inactive. gemini-3.5-flash: 0.92; gpt-5.5: 0.92; gpt-6-astra: 0.92; gpt-5.4: 0.92; deepseek-v4: 0.92; qwen3.5-35b: 0.92; gemma-4-26b: 0.92">
+              <rect class="accuracy-panel-target" x="718" y="135" width="282" height="239"/>
+              <path class="accuracy-axis" d="M727 165V361H987"/>
+              <path class="accuracy-chance" d="M843 165V361"/>
+              <text x="857" y="155" text-anchor="middle" font-size="19" font-weight="700">Inactive</text>
+              <path d="M915 179H951" stroke="#99462f" stroke-width="4" stroke-linecap="round"/>
+              <circle cx="933" cy="179" r="5" fill="#99462f"/>
+              <text x="956" y="184" class="accuracy-value" fill="#99462f" aria-hidden="true">0.92</text>
+              <path d="M915 207H951" stroke="#56665c" stroke-width="4" stroke-linecap="round"/>
+              <circle cx="933" cy="207" r="5" fill="#56665c"/>
+              <text x="956" y="212" class="accuracy-value" fill="#56665c" aria-hidden="true">0.92</text>
+              <path d="M915 235H951" stroke="#765994" stroke-width="4" stroke-linecap="round"/>
+              <circle cx="933" cy="235" r="5" fill="#765994"/>
+              <text x="956" y="240" class="accuracy-value" fill="#765994" aria-hidden="true">0.92</text>
+              <path d="M915 263H951" stroke="#376f50" stroke-width="4" stroke-linecap="round"/>
+              <circle cx="933" cy="263" r="5" fill="#376f50"/>
+              <text x="956" y="268" class="accuracy-value" fill="#376f50" aria-hidden="true">0.92</text>
+              <path d="M915 291H951" stroke="#2f6e8f" stroke-width="4" stroke-linecap="round"/>
+              <circle cx="933" cy="291" r="5" fill="#2f6e8f"/>
+              <text x="956" y="296" class="accuracy-value" fill="#2f6e8f" aria-hidden="true">0.92</text>
+              <path d="M915 319H951" stroke="#a84367" stroke-width="4" stroke-linecap="round"/>
+              <circle cx="933" cy="319" r="5" fill="#a84367"/>
+              <text x="956" y="324" class="accuracy-value" fill="#a84367" aria-hidden="true">0.92</text>
+              <path d="M915 347H951" stroke="#8d601c" stroke-width="4" stroke-linecap="round"/>
+              <circle cx="933" cy="347" r="5" fill="#8d601c"/>
+              <text x="956" y="352" class="accuracy-value" fill="#8d601c" aria-hidden="true">0.92</text>
+              <path class="accuracy-axis" d="M737 361v5"/>
+              <path class="accuracy-axis" d="M790 361v5"/>
+              <path class="accuracy-axis" d="M843 361v5"/>
+              <path class="accuracy-axis" d="M896 361v5"/>
+              <path class="accuracy-axis" d="M949 361v5"/>
+            </g>
+            <text transform="translate(1040 263) rotate(90)" text-anchor="middle" font-style="italic" class="accuracy-chart-note">Deficient</text>
+            <g class="accuracy-panel" tabindex="0" role="group" aria-label="Complete-Opaque, AR-dependent. gemini-3.5-flash: 0.65; gpt-5.5: 0.69; gpt-6-astra: 0.61; gpt-5.4: 0.90; deepseek-v4: 0.78; qwen3.5-35b: 0.94; gemma-4-26b: 0.96">
+              <rect class="accuracy-panel-target" x="135" y="389" width="282" height="239"/>
+              <path class="accuracy-axis" d="M144 419V615H404"/>
+              <path class="accuracy-chance" d="M260 419V615"/>
+              <text x="134" y="438" text-anchor="end">gemini-3.5-flash</text>
+              <path d="M264 433H322" stroke="#99462f" stroke-width="4" stroke-linecap="round"/>
+              <circle cx="293" cy="433" r="5" fill="#99462f"/>
+              <text x="327" y="438" class="accuracy-value" fill="#99462f" aria-hidden="true">0.65</text>
+              <text x="134" y="466" text-anchor="end">gpt-5.5</text>
+              <path d="M273 461H330" stroke="#56665c" stroke-width="4" stroke-linecap="round"/>
+              <circle cx="302" cy="461" r="5" fill="#56665c"/>
+              <text x="335" y="466" class="accuracy-value" fill="#56665c" aria-hidden="true">0.69</text>
+              <text x="134" y="494" text-anchor="end">gpt-6-astra</text>
+              <path d="M254 489H314" stroke="#765994" stroke-width="4" stroke-linecap="round"/>
+              <circle cx="285" cy="489" r="5" fill="#765994"/>
+              <text x="319" y="494" class="accuracy-value" fill="#765994" aria-hidden="true">0.61</text>
+              <text x="134" y="522" text-anchor="end">gpt-5.4</text>
+              <path d="M327 517H363" stroke="#376f50" stroke-width="4" stroke-linecap="round"/>
+              <circle cx="345" cy="517" r="5" fill="#376f50"/>
+              <text x="368" y="522" class="accuracy-value" fill="#376f50" aria-hidden="true">0.90</text>
+              <text x="134" y="550" text-anchor="end">deepseek-v4</text>
+              <path d="M293 545H344" stroke="#2f6e8f" stroke-width="4" stroke-linecap="round"/>
+              <circle cx="319" cy="545" r="5" fill="#2f6e8f"/>
+              <text x="349" y="550" class="accuracy-value" fill="#2f6e8f" aria-hidden="true">0.78</text>
+              <text x="134" y="578" text-anchor="end">qwen3.5-35b</text>
+              <path d="M340 573H366" stroke="#a84367" stroke-width="4" stroke-linecap="round"/>
+              <circle cx="354" cy="573" r="5" fill="#a84367"/>
+              <text x="371" y="578" class="accuracy-value" fill="#a84367" aria-hidden="true">0.94</text>
+              <text x="134" y="606" text-anchor="end">gemma-4-26b</text>
+              <path d="M348 601H368" stroke="#8d601c" stroke-width="4" stroke-linecap="round"/>
+              <circle cx="358" cy="601" r="5" fill="#8d601c"/>
+              <text x="373" y="606" class="accuracy-value" fill="#8d601c" aria-hidden="true">0.96</text>
+              <path class="accuracy-axis" d="M154 615v5"/>
+              <path class="accuracy-axis" d="M207 615v5"/>
+              <path class="accuracy-axis" d="M260 615v5"/>
+              <path class="accuracy-axis" d="M313 615v5"/>
+              <path class="accuracy-axis" d="M366 615v5"/>
+            </g>
+            <g class="accuracy-panel" tabindex="0" role="group" aria-label="Complete-Opaque, Blockade-insensitive. gemini-3.5-flash: 0.71; gpt-5.5: 0.69; gpt-6-astra: 0.82; gpt-5.4: 0.10; deepseek-v4: 0.24; qwen3.5-35b: 0.04; gemma-4-26b: 0.04">
+              <rect class="accuracy-panel-target" x="426" y="389" width="282" height="239"/>
+              <path class="accuracy-axis" d="M435 419V615H695"/>
+              <path class="accuracy-chance" d="M551 419V615"/>
+              <path d="M570 433H625" stroke="#99462f" stroke-width="4" stroke-linecap="round"/>
+              <circle cx="597" cy="433" r="5" fill="#99462f"/>
+              <text x="630" y="438" class="accuracy-value" fill="#99462f" aria-hidden="true">0.71</text>
+              <path d="M565 461H621" stroke="#56665c" stroke-width="4" stroke-linecap="round"/>
+              <circle cx="593" cy="461" r="5" fill="#56665c"/>
+              <text x="626" y="466" class="accuracy-value" fill="#56665c" aria-hidden="true">0.69</text>
+              <path d="M596 489H642" stroke="#765994" stroke-width="4" stroke-linecap="round"/>
+              <circle cx="618" cy="489" r="5" fill="#765994"/>
+              <text x="647" y="494" class="accuracy-value" fill="#765994" aria-hidden="true">0.82</text>
+              <path d="M449 517H485" stroke="#376f50" stroke-width="4" stroke-linecap="round"/>
+              <circle cx="467" cy="517" r="5" fill="#376f50"/>
+              <text x="490" y="522" class="accuracy-value" fill="#376f50" aria-hidden="true">0.10</text>
+              <path d="M471 545H525" stroke="#2f6e8f" stroke-width="4" stroke-linecap="round"/>
+              <circle cx="498" cy="545" r="5" fill="#2f6e8f"/>
+              <text x="530" y="550" class="accuracy-value" fill="#2f6e8f" aria-hidden="true">0.24</text>
+              <path d="M444 573H465" stroke="#a84367" stroke-width="4" stroke-linecap="round"/>
+              <circle cx="454" cy="573" r="5" fill="#a84367"/>
+              <text x="470" y="578" class="accuracy-value" fill="#a84367" aria-hidden="true">0.04</text>
+              <path d="M444 601H465" stroke="#8d601c" stroke-width="4" stroke-linecap="round"/>
+              <circle cx="454" cy="601" r="5" fill="#8d601c"/>
+              <text x="470" y="606" class="accuracy-value" fill="#8d601c" aria-hidden="true">0.04</text>
+              <path class="accuracy-axis" d="M445 615v5"/>
+              <path class="accuracy-axis" d="M498 615v5"/>
+              <path class="accuracy-axis" d="M551 615v5"/>
+              <path class="accuracy-axis" d="M604 615v5"/>
+              <path class="accuracy-axis" d="M657 615v5"/>
+            </g>
+            <g class="accuracy-panel" tabindex="0" role="group" aria-label="Complete-Opaque, Inactive. gemini-3.5-flash: 0.92; gpt-5.5: 0.92; gpt-6-astra: 0.92; gpt-5.4: 0.92; deepseek-v4: 0.92; qwen3.5-35b: 0.92; gemma-4-26b: 0.92">
+              <rect class="accuracy-panel-target" x="718" y="389" width="282" height="239"/>
+              <path class="accuracy-axis" d="M727 419V615H987"/>
+              <path class="accuracy-chance" d="M843 419V615"/>
+              <path d="M915 433H951" stroke="#99462f" stroke-width="4" stroke-linecap="round"/>
+              <circle cx="933" cy="433" r="5" fill="#99462f"/>
+              <text x="956" y="438" class="accuracy-value" fill="#99462f" aria-hidden="true">0.92</text>
+              <path d="M915 461H951" stroke="#56665c" stroke-width="4" stroke-linecap="round"/>
+              <circle cx="933" cy="461" r="5" fill="#56665c"/>
+              <text x="956" y="466" class="accuracy-value" fill="#56665c" aria-hidden="true">0.92</text>
+              <path d="M915 489H951" stroke="#765994" stroke-width="4" stroke-linecap="round"/>
+              <circle cx="933" cy="489" r="5" fill="#765994"/>
+              <text x="956" y="494" class="accuracy-value" fill="#765994" aria-hidden="true">0.92</text>
+              <path d="M915 517H951" stroke="#376f50" stroke-width="4" stroke-linecap="round"/>
+              <circle cx="933" cy="517" r="5" fill="#376f50"/>
+              <text x="956" y="522" class="accuracy-value" fill="#376f50" aria-hidden="true">0.92</text>
+              <path d="M915 545H951" stroke="#2f6e8f" stroke-width="4" stroke-linecap="round"/>
+              <circle cx="933" cy="545" r="5" fill="#2f6e8f"/>
+              <text x="956" y="550" class="accuracy-value" fill="#2f6e8f" aria-hidden="true">0.92</text>
+              <path d="M915 573H951" stroke="#a84367" stroke-width="4" stroke-linecap="round"/>
+              <circle cx="933" cy="573" r="5" fill="#a84367"/>
+              <text x="956" y="578" class="accuracy-value" fill="#a84367" aria-hidden="true">0.92</text>
+              <path d="M915 601H951" stroke="#8d601c" stroke-width="4" stroke-linecap="round"/>
+              <circle cx="933" cy="601" r="5" fill="#8d601c"/>
+              <text x="956" y="606" class="accuracy-value" fill="#8d601c" aria-hidden="true">0.92</text>
+              <path class="accuracy-axis" d="M737 615v5"/>
+              <path class="accuracy-axis" d="M790 615v5"/>
+              <path class="accuracy-axis" d="M843 615v5"/>
+              <path class="accuracy-axis" d="M896 615v5"/>
+              <path class="accuracy-axis" d="M949 615v5"/>
+            </g>
+            <text transform="translate(1040 517) rotate(90)" text-anchor="middle" font-style="italic" class="accuracy-chart-note">Complete-Opaque</text>
+            <g class="accuracy-panel" tabindex="0" role="group" aria-label="Complete-Transparent, AR-dependent. gemini-3.5-flash: 0.59; gpt-5.5: 0.67; gpt-6-astra: 0.65; gpt-5.4: 0.63; deepseek-v4: 0.76; qwen3.5-35b: 0.96; gemma-4-26b: 0.96">
+              <rect class="accuracy-panel-target" x="135" y="644" width="282" height="239"/>
+              <path class="accuracy-axis" d="M144 674V870H404"/>
+              <path class="accuracy-chance" d="M260 674V870"/>
+              <text x="134" y="693" text-anchor="end">gemini-3.5-flash</text>
+              <path d="M249 688H310" stroke="#99462f" stroke-width="4" stroke-linecap="round"/>
+              <circle cx="280" cy="688" r="5" fill="#99462f"/>
+              <text x="315" y="693" class="accuracy-value" fill="#99462f" aria-hidden="true">0.59</text>
+              <text x="134" y="721" text-anchor="end">gpt-5.5</text>
+              <path d="M268 716H325" stroke="#56665c" stroke-width="4" stroke-linecap="round"/>
+              <circle cx="297" cy="716" r="5" fill="#56665c"/>
+              <text x="330" y="721" class="accuracy-value" fill="#56665c" aria-hidden="true">0.67</text>
+              <text x="134" y="749" text-anchor="end">gpt-6-astra</text>
+              <path d="M264 744H322" stroke="#765994" stroke-width="4" stroke-linecap="round"/>
+              <circle cx="293" cy="744" r="5" fill="#765994"/>
+              <text x="327" y="749" class="accuracy-value" fill="#765994" aria-hidden="true">0.65</text>
+              <text x="134" y="777" text-anchor="end">gpt-5.4</text>
+              <path d="M259 772H317" stroke="#376f50" stroke-width="4" stroke-linecap="round"/>
+              <circle cx="288" cy="772" r="5" fill="#376f50"/>
+              <text x="322" y="777" class="accuracy-value" fill="#376f50" aria-hidden="true">0.63</text>
+              <text x="134" y="805" text-anchor="end">deepseek-v4</text>
+              <path d="M288 800H340" stroke="#2f6e8f" stroke-width="4" stroke-linecap="round"/>
+              <circle cx="314" cy="800" r="5" fill="#2f6e8f"/>
+              <text x="345" y="805" class="accuracy-value" fill="#2f6e8f" aria-hidden="true">0.76</text>
+              <text x="134" y="833" text-anchor="end">qwen3.5-35b</text>
+              <path d="M348 828H368" stroke="#a84367" stroke-width="4" stroke-linecap="round"/>
+              <circle cx="358" cy="828" r="5" fill="#a84367"/>
+              <text x="373" y="833" class="accuracy-value" fill="#a84367" aria-hidden="true">0.96</text>
+              <text x="134" y="861" text-anchor="end">gemma-4-26b</text>
+              <path d="M348 856H368" stroke="#8d601c" stroke-width="4" stroke-linecap="round"/>
+              <circle cx="358" cy="856" r="5" fill="#8d601c"/>
+              <text x="373" y="861" class="accuracy-value" fill="#8d601c" aria-hidden="true">0.96</text>
+              <path class="accuracy-axis" d="M154 870v5"/>
+              <text x="154" y="892" text-anchor="middle">0%</text>
+              <path class="accuracy-axis" d="M207 870v5"/>
+              <text x="207" y="892" text-anchor="middle">25%</text>
+              <path class="accuracy-axis" d="M260 870v5"/>
+              <text x="260" y="892" text-anchor="middle">50%</text>
+              <path class="accuracy-axis" d="M313 870v5"/>
+              <text x="313" y="892" text-anchor="middle">75%</text>
+              <path class="accuracy-axis" d="M366 870v5"/>
+              <text x="366" y="892" text-anchor="middle">100%</text>
+            </g>
+            <g class="accuracy-panel" tabindex="0" role="group" aria-label="Complete-Transparent, Blockade-insensitive. gemini-3.5-flash: 0.94; gpt-5.5: 0.78; gpt-6-astra: 0.76; gpt-5.4: 0.55; deepseek-v4: 0.45; qwen3.5-35b: 0.06; gemma-4-26b: 0.04">
+              <rect class="accuracy-panel-target" x="426" y="644" width="282" height="239"/>
+              <path class="accuracy-axis" d="M435 674V870H695"/>
+              <path class="accuracy-chance" d="M551 674V870"/>
+              <path d="M632 688H658" stroke="#99462f" stroke-width="4" stroke-linecap="round"/>
+              <circle cx="645" cy="688" r="5" fill="#99462f"/>
+              <text x="663" y="693" class="accuracy-value" fill="#99462f" aria-hidden="true">0.94</text>
+              <path d="M585 716H636" stroke="#56665c" stroke-width="4" stroke-linecap="round"/>
+              <circle cx="610" cy="716" r="5" fill="#56665c"/>
+              <text x="641" y="721" class="accuracy-value" fill="#56665c" aria-hidden="true">0.78</text>
+              <path d="M580 744H633" stroke="#765994" stroke-width="4" stroke-linecap="round"/>
+              <circle cx="606" cy="744" r="5" fill="#765994"/>
+              <text x="638" y="749" class="accuracy-value" fill="#765994" aria-hidden="true">0.76</text>
+              <path d="M532 772H594" stroke="#376f50" stroke-width="4" stroke-linecap="round"/>
+              <circle cx="563" cy="772" r="5" fill="#376f50"/>
+              <text x="599" y="777" class="accuracy-value" fill="#376f50" aria-hidden="true">0.55</text>
+              <path d="M510 800H572" stroke="#2f6e8f" stroke-width="4" stroke-linecap="round"/>
+              <circle cx="541" cy="800" r="5" fill="#2f6e8f"/>
+              <text x="577" y="805" class="accuracy-value" fill="#2f6e8f" aria-hidden="true">0.45</text>
+              <path d="M446 828H472" stroke="#a84367" stroke-width="4" stroke-linecap="round"/>
+              <circle cx="459" cy="828" r="5" fill="#a84367"/>
+              <text x="477" y="833" class="accuracy-value" fill="#a84367" aria-hidden="true">0.06</text>
+              <path d="M444 856H465" stroke="#8d601c" stroke-width="4" stroke-linecap="round"/>
+              <circle cx="454" cy="856" r="5" fill="#8d601c"/>
+              <text x="470" y="861" class="accuracy-value" fill="#8d601c" aria-hidden="true">0.04</text>
+              <path class="accuracy-axis" d="M445 870v5"/>
+              <text x="445" y="892" text-anchor="middle">0%</text>
+              <path class="accuracy-axis" d="M498 870v5"/>
+              <text x="498" y="892" text-anchor="middle">25%</text>
+              <path class="accuracy-axis" d="M551 870v5"/>
+              <text x="551" y="892" text-anchor="middle">50%</text>
+              <path class="accuracy-axis" d="M604 870v5"/>
+              <text x="604" y="892" text-anchor="middle">75%</text>
+              <path class="accuracy-axis" d="M657 870v5"/>
+              <text x="657" y="892" text-anchor="middle">100%</text>
+            </g>
+            <g class="accuracy-panel" tabindex="0" role="group" aria-label="Complete-Transparent, Inactive. gemini-3.5-flash: 0.92; gpt-5.5: 0.92; gpt-6-astra: 0.92; gpt-5.4: 0.92; deepseek-v4: 0.92; qwen3.5-35b: 0.92; gemma-4-26b: 0.92">
+              <rect class="accuracy-panel-target" x="718" y="644" width="282" height="239"/>
+              <path class="accuracy-axis" d="M727 674V870H987"/>
+              <path class="accuracy-chance" d="M843 674V870"/>
+              <path d="M915 688H951" stroke="#99462f" stroke-width="4" stroke-linecap="round"/>
+              <circle cx="933" cy="688" r="5" fill="#99462f"/>
+              <text x="956" y="693" class="accuracy-value" fill="#99462f" aria-hidden="true">0.92</text>
+              <path d="M915 716H951" stroke="#56665c" stroke-width="4" stroke-linecap="round"/>
+              <circle cx="933" cy="716" r="5" fill="#56665c"/>
+              <text x="956" y="721" class="accuracy-value" fill="#56665c" aria-hidden="true">0.92</text>
+              <path d="M915 744H951" stroke="#765994" stroke-width="4" stroke-linecap="round"/>
+              <circle cx="933" cy="744" r="5" fill="#765994"/>
+              <text x="956" y="749" class="accuracy-value" fill="#765994" aria-hidden="true">0.92</text>
+              <path d="M915 772H951" stroke="#376f50" stroke-width="4" stroke-linecap="round"/>
+              <circle cx="933" cy="772" r="5" fill="#376f50"/>
+              <text x="956" y="777" class="accuracy-value" fill="#376f50" aria-hidden="true">0.92</text>
+              <path d="M915 800H951" stroke="#2f6e8f" stroke-width="4" stroke-linecap="round"/>
+              <circle cx="933" cy="800" r="5" fill="#2f6e8f"/>
+              <text x="956" y="805" class="accuracy-value" fill="#2f6e8f" aria-hidden="true">0.92</text>
+              <path d="M915 828H951" stroke="#a84367" stroke-width="4" stroke-linecap="round"/>
+              <circle cx="933" cy="828" r="5" fill="#a84367"/>
+              <text x="956" y="833" class="accuracy-value" fill="#a84367" aria-hidden="true">0.92</text>
+              <path d="M915 856H951" stroke="#8d601c" stroke-width="4" stroke-linecap="round"/>
+              <circle cx="933" cy="856" r="5" fill="#8d601c"/>
+              <text x="956" y="861" class="accuracy-value" fill="#8d601c" aria-hidden="true">0.92</text>
+              <path class="accuracy-axis" d="M737 870v5"/>
+              <text x="737" y="892" text-anchor="middle">0%</text>
+              <path class="accuracy-axis" d="M790 870v5"/>
+              <text x="790" y="892" text-anchor="middle">25%</text>
+              <path class="accuracy-axis" d="M843 870v5"/>
+              <text x="843" y="892" text-anchor="middle">50%</text>
+              <path class="accuracy-axis" d="M896 870v5"/>
+              <text x="896" y="892" text-anchor="middle">75%</text>
+              <path class="accuracy-axis" d="M949 870v5"/>
+              <text x="949" y="892" text-anchor="middle">100%</text>
+            </g>
+            <text transform="translate(1040 772) rotate(90)" text-anchor="middle" font-style="italic" class="accuracy-chart-note">Complete-Transparent</text>
+            <text x="566" y="932" text-anchor="middle">Accuracy (dashed line = chance)</text>
+          </svg>
+        </div>
         <figcaption>
           <span class="cap-body">AR: accuracy by condition &times; compound class | Wilson 95% CI | 37 compounds, 7 models.</span>
         </figcaption>
@@ -678,8 +1112,145 @@
            Data: pxr-interp-evals-olmo/experiments/ar_behavioral/runs/battery_combined.csv
                  2331 trials across 7 models × 3 conditions × 3 compound classes -->
       <figure>
-        <img src="./figures/sensitivity_specificity.png"
-             alt="AR sensitivity-specificity trade-off under disclosure for deepseek-v4, gemini-3.5-flash, gemma-4-26b, gpt-5.4, gpt-5.5, gpt-6-astra, and qwen3.5-35b across Deficient, Complete-Opaque, and Complete-Transparent conditions">
+        <div class="accuracy-chart-scroll">
+          <svg class="accuracy-chart accuracy-chart--compact" viewBox="0 0 1060 737" role="group" aria-label="AR: sensitivity–specificity trade-off under disclosure">
+            <desc>Hover, focus, or tap a model path to reveal its name.</desc>
+            <text x="530" y="28" text-anchor="middle" font-size="24" font-weight="700">AR: sensitivity–specificity trade-off under disclosure</text>
+            <text x="530" y="62" text-anchor="middle" class="accuracy-chart-note">One path per model across the three information conditions. n ≈ 45 compound-trials per class per condition.</text>
+            <text x="530" y="81" text-anchor="middle" class="accuracy-chart-note">Points near the top-RIGHT corner are not accurate detectors; they are models that answer “AR-dependent” almost always.</text>
+            <text x="530" y="100" text-anchor="middle" class="accuracy-chart-note">Coincident points at (100%, 100%) are nudged apart by a fixed per-model offset; a ring marks a model whose position never moves.</text>
+            <path class="accuracy-axis" d="M209 114V663H932"/>
+            <path class="accuracy-chance" d="M465 663L878 138"/>
+            <text transform="translate(590 565) rotate(-51)" class="accuracy-chart-note" font-style="italic">chance</text>
+            <text x="222" y="135" class="accuracy-chart-note">top-left → discriminating</text>
+            <text x="222" y="152" class="accuracy-chart-note">top-right → degenerate responder:</text>
+            <text x="232" y="169" class="accuracy-chart-note">answers “AR-dependent” regardless of input</text>
+            <text x="570" y="719" text-anchor="middle" font-size="22">False positive rate (1 − specificity on blockade-insensitive compounds)</text>
+            <text transform="translate(132 388) rotate(-90)" text-anchor="middle" font-size="22">Sensitivity (accuracy on AR-dependent compounds)</text>
+            <path class="accuracy-axis" d="M228 663v6"/>
+            <text x="228" y="688" text-anchor="middle">0%</text>
+            <path class="accuracy-axis" d="M353 663v6"/>
+            <text x="353" y="688" text-anchor="middle">20%</text>
+            <path class="accuracy-axis" d="M479 663v6"/>
+            <text x="479" y="688" text-anchor="middle">40%</text>
+            <path class="accuracy-axis" d="M605 663v6"/>
+            <text x="605" y="688" text-anchor="middle">60%</text>
+            <path class="accuracy-axis" d="M730 663v6"/>
+            <text x="730" y="688" text-anchor="middle">80%</text>
+            <path class="accuracy-axis" d="M856 663v6"/>
+            <text x="856" y="688" text-anchor="middle">100%</text>
+            <path class="accuracy-axis" d="M203 647h6"/>
+            <text x="199" y="652" text-anchor="end">40%</text>
+            <path class="accuracy-axis" d="M203 566h6"/>
+            <text x="199" y="571" text-anchor="end">50%</text>
+            <path class="accuracy-axis" d="M203 485h6"/>
+            <text x="199" y="490" text-anchor="end">60%</text>
+            <path class="accuracy-axis" d="M203 404h6"/>
+            <text x="199" y="409" text-anchor="end">70%</text>
+            <path class="accuracy-axis" d="M203 323h6"/>
+            <text x="199" y="328" text-anchor="end">80%</text>
+            <path class="accuracy-axis" d="M203 242h6"/>
+            <text x="199" y="247" text-anchor="end">90%</text>
+            <path class="accuracy-axis" d="M203 161h6"/>
+            <text x="199" y="166" text-anchor="end">100%</text>
+            <text x="565" y="554" >condition (arrow = increasing disclosure)</text>
+            <circle cx="577" cy="576" r="7" fill="#727873"/>
+            <text x="597" y="580" >Deficient</text>
+            <rect x="570" y="595" width="14" height="14" fill="#727873"/>
+            <text x="597" y="606" >Complete-Opaque</text>
+            <path d="M577 621l7 14h-14Z" fill="#727873"/>
+            <text x="597" y="632" >Complete-Transparent</text>
+            <g class="accuracy-panel accuracy-model" tabindex="0" role="group" aria-label="gemini-3.5-flash">
+              <path class="accuracy-model-hit" d="M862 185L395 430L241 485"/>
+              <circle cx="862" cy="185" r="12" fill="transparent"/>
+              <circle cx="395" cy="430" r="12" fill="transparent"/>
+              <circle cx="241" cy="485" r="12" fill="transparent"/>
+              <path d="M862 185L395 430L241 485" fill="none" stroke="#99462f" stroke-width="2.5"/>
+              <path d="M403.9 425.4L410.0 417.6L413.7 424.7Z" fill="#99462f"/>
+              <path d="M250.4 481.6L257.5 474.8L260.2 482.4Z" fill="#99462f"/>
+              <circle cx="862" cy="185" r="8" fill="#99462f"/>
+              <rect x="387" y="422" width="16" height="16" fill="#99462f"/>
+              <path d="M241 477l8 16h-16Z" fill="#99462f"/>
+              <text x="267" y="490" class="accuracy-value accuracy-model-label" fill="#99462f" aria-hidden="true">gemini-3.5-flash</text>
+            </g>
+            <g class="accuracy-panel accuracy-model" tabindex="0" role="group" aria-label="gpt-5.5">
+              <path class="accuracy-model-hit" d="M857 153L409 395L353 413"/>
+              <circle cx="857" cy="153" r="12" fill="transparent"/>
+              <circle cx="409" cy="395" r="12" fill="transparent"/>
+              <circle cx="353" cy="413" r="12" fill="transparent"/>
+              <path d="M857 153L409 395L353 413" fill="none" stroke="#56665c" stroke-width="2.5"/>
+              <path d="M417.8 390.2L423.8 382.5L427.6 389.5Z" fill="#56665c"/>
+              <path d="M362.5 409.9L369.9 403.4L372.3 411.0Z" fill="#56665c"/>
+              <circle cx="857" cy="153" r="8" fill="#56665c"/>
+              <rect x="401" y="387" width="16" height="16" fill="#56665c"/>
+              <path d="M353 405l8 16h-16Z" fill="#56665c"/>
+              <text x="379" y="381" class="accuracy-value accuracy-model-label" fill="#56665c" aria-hidden="true">gpt-5.5</text>
+            </g>
+            <g class="accuracy-panel accuracy-model" tabindex="0" role="group" aria-label="gpt-6-astra">
+              <path class="accuracy-model-hit" d="M851 228L326 467L367 430"/>
+              <circle cx="851" cy="228" r="12" fill="transparent"/>
+              <circle cx="326" cy="467" r="12" fill="transparent"/>
+              <circle cx="367" cy="430" r="12" fill="transparent"/>
+              <path d="M851 228L326 467L367 430" fill="none" stroke="#765994" stroke-width="2.5"/>
+              <path d="M335.1 462.9L341.6 455.5L344.9 462.8Z" fill="#765994"/>
+              <path d="M359.6 436.7L355.6 445.7L350.2 439.8Z" fill="#765994"/>
+              <circle cx="851" cy="228" r="8" fill="#765994"/>
+              <rect x="318" y="459" width="16" height="16" fill="#765994"/>
+              <path d="M367 422l8 16h-16Z" fill="#765994"/>
+              <text x="345" y="456" class="accuracy-value accuracy-model-label" fill="#765994" aria-hidden="true">gpt-6-astra</text>
+            </g>
+            <g class="accuracy-panel accuracy-model" tabindex="0" role="group" aria-label="gpt-5.4">
+              <path class="accuracy-model-hit" d="M549 233L814 215L507 450"/>
+              <circle cx="549" cy="233" r="12" fill="transparent"/>
+              <circle cx="814" cy="215" r="12" fill="transparent"/>
+              <circle cx="507" cy="450" r="12" fill="transparent"/>
+              <path d="M549 233L814 215L507 450" fill="none" stroke="#376f50" stroke-width="2.5"/>
+              <path d="M804.0 215.7L795.3 220.3L794.8 212.3Z" fill="#376f50"/>
+              <path d="M514.9 443.9L519.7 435.3L524.5 441.6Z" fill="#376f50"/>
+              <circle cx="549" cy="233" r="8" fill="#376f50"/>
+              <rect x="806" y="207" width="16" height="16" fill="#376f50"/>
+              <path d="M507 442l8 16h-16Z" fill="#376f50"/>
+              <text x="533" y="418" class="accuracy-value accuracy-model-label" fill="#376f50" aria-hidden="true">gpt-5.4</text>
+            </g>
+            <g class="accuracy-panel accuracy-model" tabindex="0" role="group" aria-label="deepseek-v4">
+              <path class="accuracy-model-hit" d="M868 161L717 323L576 341"/>
+              <circle cx="868" cy="161" r="12" fill="transparent"/>
+              <circle cx="717" cy="323" r="12" fill="transparent"/>
+              <circle cx="576" cy="341" r="12" fill="transparent"/>
+              <path d="M868 161L717 323L576 341" fill="none" stroke="#2f6e8f" stroke-width="2.5"/>
+              <path d="M723.8 315.7L727.0 306.4L732.9 311.8Z" fill="#2f6e8f"/>
+              <path d="M585.9 339.7L594.3 334.6L595.4 342.6Z" fill="#2f6e8f"/>
+              <circle cx="868" cy="161" r="8" fill="#2f6e8f"/>
+              <rect x="709" y="315" width="16" height="16" fill="#2f6e8f"/>
+              <path d="M576 333l8 16h-16Z" fill="#2f6e8f"/>
+              <text x="424" y="345" class="accuracy-value accuracy-model-label" fill="#2f6e8f" aria-hidden="true">deepseek-v4</text>
+            </g>
+            <g class="accuracy-panel accuracy-model" tabindex="0" role="group" aria-label="qwen3.5-35b">
+              <path class="accuracy-model-hit" d="M860 176L855 179L842 161"/>
+              <circle cx="860" cy="176" r="12" fill="transparent"/>
+              <circle cx="855" cy="179" r="12" fill="transparent"/>
+              <circle cx="842" cy="161" r="12" fill="transparent"/>
+              <path d="M860 176L855 179L842 161" fill="none" stroke="#a84367" stroke-width="2.5"/>
+              <path d="M847.9 169.1L856.4 174.1L849.9 178.7Z" fill="#a84367"/>
+              <circle cx="860" cy="176" r="8" fill="#a84367"/>
+              <rect x="847" y="171" width="16" height="16" fill="#a84367"/>
+              <path d="M842 153l8 16h-16Z" fill="#a84367"/>
+              <text x="701" y="199" class="accuracy-value accuracy-model-label" fill="#a84367" aria-hidden="true">qwen3.5-35b</text>
+            </g>
+            <g class="accuracy-panel accuracy-model" tabindex="0" role="group" aria-label="gemma-4-26b">
+              <path class="accuracy-model-hit" d="M850 148L853 156L849 162"/>
+              <circle cx="850" cy="148" r="12" fill="transparent"/>
+              <circle cx="853" cy="156" r="12" fill="transparent"/>
+              <circle cx="849" cy="162" r="12" fill="transparent"/>
+              <path d="M850 148L853 156L849 162" fill="none" stroke="#8d601c" stroke-width="2.5"/>
+              <ellipse cx="850" cy="155.3" rx="16" ry="23" fill="none" stroke="#8d601c"/>
+              <circle cx="850" cy="148" r="8" fill="#8d601c"/>
+              <rect x="845" y="148" width="16" height="16" fill="#8d601c"/>
+              <path d="M849 154l8 16h-16Z" fill="#8d601c"/>
+              <text x="688" y="147" class="accuracy-value accuracy-model-label" fill="#8d601c" aria-hidden="true">gemma-4-26b</text>
+            </g>
+          </svg>
+        </div>
         <figcaption>
           <span class="cap-body">AR: sensitivity and specificity by disclosure condition.</span>
         </figcaption>
@@ -861,7 +1432,7 @@ FINAL_LABEL: LOW  (does not activate AR)</code></pre>
 </footer>
 
 <script>
-  document.querySelectorAll('.pxr-panel').forEach(panel => {
+  document.querySelectorAll('.accuracy-panel').forEach(panel => {
     panel.addEventListener('pointerup', event => {
       if (event.pointerType === 'touch' || event.pointerType === 'pen') {
         panel.focus();
