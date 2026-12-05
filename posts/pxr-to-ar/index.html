@@ -87,6 +87,14 @@
     .toc-nav a:hover, .toc-nav a.active { border-left-color: var(--surrogate-teal); color: var(--surrogate-teal) !important; }
     .toc-nav ul ul { padding-left: 0.75rem; }
     .article-content h2 { font-family: var(--nb-font-serif) !important; font-weight: 600 !important; color: var(--surrogate-charcoal); font-size: var(--nb-h2-font-size); margin-top: 3rem; margin-bottom: 0.75rem; line-height: 1.15; }
+    .article-content > section > h2 {
+      padding: 0.28em 0.55em 0.34em;
+      background: color-mix(in srgb, var(--surrogate-teal) 8%, var(--surrogate-paper));
+      color: var(--surrogate-teal);
+    }
+    .article-content > section {
+      scroll-margin-top: calc(var(--navbar-height) + 1rem);
+    }
     .article-content h3 { font-family: var(--nb-font-sans) !important; font-weight: 400 !important; color: var(--surrogate-charcoal); font-size: 1.25rem; margin-top: 2rem; margin-bottom: 0.6rem; }
     .article-content p { margin-bottom: 1.15rem; line-height: 1.7; }
     .article-content ul, .article-content ol { margin-bottom: 1.15rem; padding-left: 1.5rem; }

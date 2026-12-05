@@ -65,10 +65,15 @@
     .navbar-nav .nav-link:hover::after { opacity: 1; }
     .quarto-title-banner { background-color: var(--surrogate-paper) !important; border-bottom: 1px solid var(--surrogate-charcoal-20); padding: clamp(2.5rem, 6vw, 5rem) clamp(1.5rem, 6vw, 5rem); }
     .quarto-title-banner h1 { max-width: 62rem; color: var(--surrogate-charcoal) !important; font-family: var(--nb-font-serif) !important; font-size: clamp(2.6rem, 6vw, 5.25rem) !important; font-weight: 600 !important; letter-spacing: -0.035em; line-height: 1.0; }
-    .title-meta-container { padding: 0 clamp(1.5rem, 6vw, 5rem); }
-    .quarto-title-meta { background-color: var(--bs-code-bg-color); padding: 1em 2em 0 2em; margin-top: 2rem; display: flex; flex-wrap: wrap; gap: 2rem; }
-    .quarto-title-meta-heading { font-family: var(--nb-font-label) !important; font-weight: 600 !important; letter-spacing: 0.08em; color: var(--surrogate-teal) !important; font-size: 0.72rem; margin-bottom: 0.25rem; }
-    .quarto-title-meta-contents { font-family: var(--nb-font-sans); font-size: 0.9rem; color: var(--surrogate-body-color); padding-bottom: 1em; }
+    .post-dates {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.35rem 1.25rem;
+      margin: 1rem 0 0;
+      color: var(--surrogate-teal);
+      font-family: var(--nb-font-sans);
+      font-size: 0.95rem;
+    }
     .abstract { background-color: var(--bs-code-bg-color); padding: 1rem 2rem 1.5rem 2rem; }
     .abstract .block-title { font-family: var(--nb-font-label) !important; font-weight: 600 !important; letter-spacing: 0.08em; text-transform: uppercase; color: var(--surrogate-teal) !important; font-size: 0.72rem; margin-bottom: 0.6rem; }
     .abstract p { font-family: var(--nb-font-serif); font-size: 1.1rem; font-weight: 400; color: var(--surrogate-body-color); line-height: 1.65; margin: 0; }
@@ -82,6 +87,12 @@
     .toc-nav a:hover, .toc-nav a.active { border-left-color: var(--surrogate-teal); color: var(--surrogate-teal) !important; }
     .toc-nav ul ul { padding-left: 0.75rem; }
     .article-content h2 { font-family: var(--nb-font-serif) !important; font-weight: 600 !important; color: var(--surrogate-charcoal); font-size: var(--nb-h2-font-size); margin-top: 3rem; margin-bottom: 0.75rem; line-height: 1.15; }
+    .article-content > h2 {
+      padding: 0.28em 0.55em 0.34em;
+      background: color-mix(in srgb, var(--surrogate-teal) 8%, var(--surrogate-paper));
+      color: var(--surrogate-teal);
+      scroll-margin-top: calc(var(--navbar-height) + 1rem);
+    }
     .article-content h3 { font-family: var(--nb-font-sans) !important; font-weight: 400 !important; color: var(--surrogate-charcoal); font-size: 1.25rem; margin-top: 2rem; margin-bottom: 0.6rem; }
     .article-content p { margin-bottom: 1.15rem; line-height: 1.7; }
     .article-content ul, .article-content ol { margin-bottom: 1.15rem; padding-left: 1.5rem; }
@@ -223,6 +234,8 @@
       outline: 2px solid var(--surrogate-teal); outline-offset: 2px;
     }
     .sweep-status { display: block; min-height: 1.6em; margin-top: 0.4rem; }
+    .figure-notes { margin-top: 0.15rem; font-size: 0.9rem; }
+    .figure-notes summary { width: fit-content; color: var(--surrogate-teal); cursor: pointer; }
     .sweep-strip { display: grid; grid-template-columns: repeat(20, 1fr); gap: 0.2rem; margin: 0.6rem 0; }
     .sweep-strip span { height: 1.25rem; background: #e0e6e5; }
     .article-content .molecule-grid--fluor { min-width: 52rem; }
@@ -281,6 +294,7 @@
     .pxr-sweep-targets button.is-current { background: rgba(167, 215, 244, 0.24); }
     .pxr-sweep-targets button:focus-visible { outline: 2px solid var(--surrogate-teal); outline-offset: -2px; }
     .pxr-sweep-readout { display: grid; min-height: 4.4em; gap: 0.15rem; padding: 0.5rem 0; }
+    .pxr-sweep-readout:has(strong:empty) { min-height: 0; gap: 0; padding: 0; }
     .pxr-sweep-readout span { font-size: 0.9rem; }
     .experiment-detail img { margin: 0.85rem 0; }
     .figure-placeholder { background-color: var(--bs-code-bg-color); padding: 3rem 2rem; text-align: center; font-family: var(--nb-font-mono); font-size: 0.85rem; color: var(--surrogate-muted-color); }
@@ -298,7 +312,7 @@
     .footer-right a:hover { color: var(--surrogate-amber); }
     .footnote { font-size: 0.82rem; color: var(--surrogate-muted-color); border-top: 1px solid var(--surrogate-charcoal-20); margin-top: 2rem; padding-top: 1rem; }
     @media (max-width: 900px) { .page-layout { grid-template-columns: 1rem 1fr 1rem; } .article-content { grid-column: 2; } .sidebar-toc { display: none; } .navbar-nav { display: none; } }
-    @media (max-width: 640px) { .quarto-title-banner { padding: 2rem 1.25rem; } .quarto-title-banner h1 { font-size: clamp(2rem, 10vw, 3rem) !important; } .title-meta-container { padding: 0 1.25rem; } }
+    @media (max-width: 640px) { .quarto-title-banner { padding: 2rem 1.25rem; } .quarto-title-banner h1 { font-size: clamp(2rem, 10vw, 3rem) !important; } }
   
     .article-content img { max-width: 100%; height: auto; }
     .article-content table { border-collapse: collapse; width: 100%; margin: 1.5rem 0; }
@@ -320,11 +334,12 @@
     <li><a class="nav-link" href="https://github.com/surrogate-sci/prism2026" aria-label="GitHub repository"><i class="bi bi-github"></i></a></li>
   </ul>
 </nav>
-<div class="quarto-title-banner"><h1>Can LLMs Predict PXR Assay Results from In-Context Examples?</h1></div>
-<div class="title-meta-container">
-  <div class="quarto-title-meta">
-    <div><div class="quarto-title-meta-heading">Published</div><div class="quarto-title-meta-contents">October 26, 2026 &middot; Experiment Update</div></div>
-  </div>
+<div class="quarto-title-banner">
+  <h1>Can LLMs Predict PXR Assay Results from In-Context Examples?</h1>
+  <p class="post-dates">
+    <span>Published <time datetime="2026-10-26">October 26, 2026</time></span>
+    <span>Updated <time datetime="2026-12-05">December 5, 2026</time></span>
+  </p>
 </div>
 <div class="page-layout">
   <article class="article-content"><h2 id="motivation-background">Motivation + Background</h2>
@@ -2769,9 +2784,12 @@
         </tbody>
       </table>
       </div>
-      <small class="grid-source">Source: OpenADMET PXR phase-1 unblinded reporter assay; ten related compounds.</small>
-      <small class="grid-source">The arrangement is an analogue panel, not a balanced positional grid; no PXR-null values are shown.</small>
-      <a class="grid-original" href="figures/02-openadmet-analogues.png">View original figure</a>
+      <details class="figure-notes">
+        <summary>Grid notes</summary>
+        <small class="grid-source">Source: OpenADMET PXR phase-1 unblinded reporter assay; ten related compounds.</small>
+        <small class="grid-source">The arrangement is an analogue panel, not a balanced positional grid; no PXR-null values are shown.</small>
+        <a class="grid-original" href="figures/02-openadmet-analogues.png">View original figure</a>
+      </details>
     </div>
     <div class="grid-gallery-slide" data-grid-name="Tox21 NH₂/OH pairs">
       <div class="grid-highlight-key"><span class="grid-key-across">Across the row</span><span class="grid-key-down">Down the column</span></div>
@@ -3774,9 +3792,12 @@
         </tbody>
       </table>
       </div>
-      <small class="grid-source">Source: PubChem AID 1346982; point values are per-sample medians under a provisional screen.</small>
-      <small class="grid-source">Partial curves and repeated fits need review. Context changes; the NH₂/OH position does not.</small>
-      <a class="grid-original" href="figures/05-tox21-four-contexts.png">View original figure</a>
+      <details class="figure-notes">
+        <summary>Grid notes</summary>
+        <small class="grid-source">Source: PubChem AID 1346982; point values are per-sample medians under a provisional screen.</small>
+        <small class="grid-source">Partial curves and repeated fits need review. Context changes; the NH₂/OH position does not.</small>
+        <a class="grid-original" href="figures/05-tox21-four-contexts.png">View original figure</a>
+      </details>
     </div>
     <div class="grid-gallery-slide" data-grid-name="Tox21 triazines">
       <div class="grid-highlight-key"><span class="grid-key-across">Across the row</span><span class="grid-key-down">Down the column</span></div>
@@ -4985,9 +5006,12 @@
         </tbody>
       </table>
       </div>
-      <small class="grid-source">Source: PubChem AID 1346982. AC₅₀ ranges summarize available fits for the named sample.</small>
-      <small class="grid-source">Ranges include partial and potentially weak fits; assay quality and alternate samples require review.</small>
-      <a class="grid-original" href="figures/06-tox21-triazines.png">View original figure</a>
+      <details class="figure-notes">
+        <summary>Grid notes</summary>
+        <small class="grid-source">Source: PubChem AID 1346982. AC₅₀ ranges summarize available fits for the named sample.</small>
+        <small class="grid-source">Ranges include partial and potentially weak fits; assay quality and alternate samples require review.</small>
+        <a class="grid-original" href="figures/06-tox21-triazines.png">View original figure</a>
+      </details>
     </div>
   </div>
 </div>
@@ -5021,9 +5045,12 @@
     <div class="sweep-strip" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
   </div>
   <output class="sweep-status" data-sweep-status aria-live="polite"></output>
-  <small class="grid-source">Each target is queried separately. Conditions reuse 21 molecules; prompts are not independent chemical replicates.</small>
-  <small class="grid-source">γ appears only in piperidine: holding out that ring also removes all γ examples. The endpoint is amine pKa, not PXR.</small>
-  <a class="grid-original" href="figures/09-amine-pka-sweep-methodology.png">View original figure</a>
+  <details class="figure-notes">
+    <summary>Sweep notes</summary>
+    <small class="grid-source">Each target is queried separately. Conditions reuse 21 molecules; prompts are not independent chemical replicates.</small>
+    <small class="grid-source">γ appears only in piperidine: holding out that ring also removes all γ examples. The endpoint is amine pKa, not PXR.</small>
+    <a class="grid-original" href="figures/09-amine-pka-sweep-methodology.png">View original figure</a>
+  </details>
 </div>
 <div class="fluor-interactive" data-molecule-grid>
   <h4>Fluorinated amines: measured pKa</h4>
@@ -7069,16 +7096,18 @@
           </td></tr></tbody>
     </table>
   </div>
-  <small class="grid-source">Source: pinned FluoricLogPpKa records; endpoint is amine pKa, not PXR.</small>
-  <small class="grid-source">Measurement conditions and replicate uncertainty are not harmonized in the source table.</small>
-  <a class="grid-original" href="figures/01-fluorinated-amines.png">View original figure</a>
+  <details class="figure-notes">
+    <summary>Grid notes</summary>
+    <small class="grid-source">Source: pinned FluoricLogPpKa records; endpoint is amine pKa, not PXR.</small>
+    <small class="grid-source">Measurement conditions and replicate uncertainty are not harmonized in the source table.</small>
+    <a class="grid-original" href="figures/01-fluorinated-amines.png">View original figure</a>
+  </details>
 </div>
 </details>
 <details class="experiment-detail" id="additivity-experiments">
   <summary>Additivity experiments</summary>
 <div class="fluor-interactive" data-contrasts>
   <h4>Non-additivity on fully held-out fluorination squares</h4>
-  <small class="grid-source">Interaction = change in the fluorination effect between two positional backgrounds</small>
   <div class="contrast-key"><span>● Observed interaction</span><span>■ OLMo estimate</span><span>┆ Additive baseline</span></div>
   <button type="button" class="contrast-row" aria-pressed="false">
       <span class="contrast-name">azetidine α − azetidine β <small>CHF₂ → CF₃</small></span>
@@ -7155,10 +7184,14 @@
     </button>
   <div class="contrast-scale" aria-hidden="true"><span>-3</span><span>-2</span><span>-1</span><span>0</span><span>1</span><span>2</span><span>3</span></div>
   <small class="grid-source">Interaction contrast (pKa units)</small>
-  <small class="grid-source">Matched interaction MAE (n=9): OLMo 1.66; additive-zero baseline 0.86 pKa units.</small>
-  <small class="grid-source">OLMo was closer on 3/9 contrasts and worse on 6/9.</small>
-  <small class="grid-source">Descriptive, small and overlapping design; no inferential test. One remaining contrast lacked four numeric estimates.</small>
-  <a class="grid-original" href="figures/fluorination-nonadditivity.png">View original figure</a>
+  <details class="figure-notes">
+    <summary>Chart notes</summary>
+    <small class="grid-source">Interaction = change in the fluorination effect between two positional backgrounds</small>
+    <small class="grid-source">Matched interaction MAE (n=9): OLMo 1.66; additive-zero baseline 0.86 pKa units.</small>
+    <small class="grid-source">OLMo was closer on 3/9 contrasts and worse on 6/9.</small>
+    <small class="grid-source">Descriptive, small and overlapping design; no inferential test. One remaining contrast lacked four numeric estimates.</small>
+    <a class="grid-original" href="figures/fluorination-nonadditivity.png">View original figure</a>
+  </details>
 </div>
 </details>
 <details class="experiment-detail">
@@ -7249,7 +7282,7 @@
         <button type="button" aria-label="9 examples. 10 of 10 prompts returned a numeric estimate. Model MAE 0.173 · Support-mean MAE 0.318 · Model error 0.145 lower." data-count="9 examples" data-estimates="10 of 10 prompts returned a numeric estimate" data-errors="Model MAE 0.173 · Support-mean MAE 0.318 · Model error 0.145 lower."></button>
       </div>
   </div></div>
-  <output class="pxr-sweep-readout" aria-live="polite"><strong>Explore an example count</strong><span>Hover, focus, or tap a column to see its estimates and errors.</span><span></span></output>
+  <output class="pxr-sweep-readout" aria-live="polite"><strong></strong><span></span><span></span></output>
 </div>
 <details class="experiment-detail">
   <summary>Exact sweep results</summary>
@@ -7341,7 +7374,7 @@
         <button type="button" aria-label="9 examples. 2 of 10 prompts returned a numeric estimate. Model MAE 0.337 · Support-mean MAE 0.194 · Model error 0.143 higher." data-count="9 examples" data-estimates="2 of 10 prompts returned a numeric estimate" data-errors="Model MAE 0.337 · Support-mean MAE 0.194 · Model error 0.143 higher."></button>
       </div>
   </div></div>
-  <output class="pxr-sweep-readout" aria-live="polite"><strong>Explore an example count</strong><span>Hover, focus, or tap a column to see its estimates and errors.</span><span></span></output>
+  <output class="pxr-sweep-readout" aria-live="polite"><strong></strong><span></span><span></span></output>
   <a class="grid-original" href="figures/pxr-example-sweep.png">View original figure</a>
 </div>
 <details class="experiment-detail">
@@ -7582,7 +7615,7 @@
         const detail = index === 0 ? 'Target, pKa hidden' : visible ? `Measured pKa ${cell.dataset.value}` : 'Value withheld';
         cell.setAttribute('aria-label', `${cell.dataset.label} · ${detail}`);
       });
-      sweepSummary = `${promptCounts[mode]} prompts · ${shown} examples shown in this mask`;
+      sweepSummary = `${promptCounts[mode]} prompts · ${shown} examples shown`;
     }
     sweepStatus.textContent = sweepSummary;
   }
