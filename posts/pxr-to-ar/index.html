@@ -132,6 +132,33 @@
     .assay-matrix td.matrix-positive { background: #e4efe7; color: #275b43; }
     .assay-matrix td.matrix-nonspecific { background: #f0e1da; color: #873f2c; }
     .assay-matrix td.matrix-warning { background: #f2ead6; color: #79531b; }
+    .article-content .ar-category-cards {
+      display: grid;
+      gap: 0.75rem;
+      list-style: none;
+      padding: 0;
+    }
+    .ar-category-cards > li {
+      display: grid;
+      grid-template-columns: auto minmax(0, 1fr);
+      align-items: start;
+      gap: clamp(0.65rem, 2vw, 1rem);
+      margin: 0;
+      padding: clamp(0.75rem, 2vw, 1.1rem);
+      border: 1px solid var(--surrogate-charcoal-20);
+      border-radius: 0.65rem;
+      background: rgba(255, 255, 255, 0.32);
+      overflow-wrap: anywhere;
+    }
+    .ar-category-icon {
+      width: clamp(2.35rem, 7vw, 3.25rem);
+      height: auto;
+      color: var(--surrogate-teal);
+    }
+    .ar-category-icon--inactive { color: #59645e; }
+    .ar-category-icon--cytotoxic { color: #873f2c; }
+    .ar-category-icon--insensitive { color: #79531b; }
+    .ar-category-icon--inconclusive { color: #695879; }
     .figure-placeholder { background-color: var(--bs-code-bg-color); border: 2px dashed var(--surrogate-charcoal-20); border-radius: 4px; padding: 3rem 2rem; text-align: center; font-family: var(--nb-font-mono); font-size: 0.85rem; color: var(--surrogate-muted-color); }
     blockquote { border-left: 0.35rem solid var(--surrogate-orange); padding: 0.5rem 1rem; margin: 1.5rem 0; color: var(--surrogate-charcoal-68); font-style: italic; }
     code { font-family: var(--nb-font-mono); font-weight: 300; color: var(--bs-code-color); background-color: var(--bs-code-bg-color); padding: 0.1em 0.35em; border-radius: 3px; font-size: 0.88em; }
@@ -323,11 +350,57 @@
       <p>The ground truth for AR is a little bit tricky, and I'm still working through adjusting the definitions to be scientifically correct, and also looking into the literature. The way these are defined might change for future experiments.</p>
 
       <p>Here are the categories:</p>
-      <p>1. <strong>Baseline_inactive</strong>: Baseline AR activity is not "Active" in the PubChem outcome field. (6,814 compounds.)</p>
-      <p>2. <strong>Likely_cytotoxic</strong>: Baseline AR is active, but the viability counter-screen also flags active, suggesting cell death rather than AR-specific activity. (9 compounds.)</p>
-      <p>3. <strong>AR_dependent</strong>: Nilutamide blockade substantially suppressed the response, by any of three criteria: delta_pAC50 &gt; 1.0 (potency shift exceeding one log unit upon blockade), delta_Emax &gt; 30 (efficacy drop exceeding 30 percentage points), or baseline active but blocked inactive. (150 compounds.)</p>
-      <p>4. <strong>Blockade_insensitive</strong>: Baseline active, still active under blockade, and |delta_pAC50| &lt; 0.5 (potency barely shifts). These are "fake-outs" &mdash; compounds whose high baseline activity is NOT AR-mediated. (50 compounds.)</p>
-      <p>5. <strong>Inconclusive</strong>: Does not meet criteria for any of the above. (13 compounds.)</p>
+      <svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" aria-hidden="true" style="position: absolute">
+        <symbol id="ar-category-molecule" viewBox="0 0 48 48">
+          <path d="m12 18-4-6m28 6 4-6m-16 23v5"/>
+          <circle cx="6" cy="9" r="3" fill="var(--surrogate-paper)"/>
+          <circle cx="42" cy="9" r="3" fill="var(--surrogate-paper)"/>
+          <circle cx="24" cy="43" r="3" fill="var(--surrogate-paper)"/>
+          <circle cx="24" cy="23" r="13" fill="currentColor" fill-opacity=".12"/>
+        </symbol>
+      </svg>
+      <ul class="ar-category-cards" role="list">
+        <li>
+          <svg class="ar-category-icon ar-category-icon--inactive" viewBox="0 0 48 48" aria-hidden="true" focusable="false"
+               fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <use href="#ar-category-molecule"/>
+            <path d="M19 21h3m5 0h3m-11 9q5-5 10 0"/>
+          </svg>
+          <div><strong>Baseline_inactive</strong>: Baseline AR activity is not "Active" in the PubChem outcome field. (6,814 compounds.)</div>
+        </li>
+        <li>
+          <svg class="ar-category-icon ar-category-icon--cytotoxic" viewBox="0 0 48 48" aria-hidden="true" focusable="false"
+               fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <use href="#ar-category-molecule"/>
+            <path d="m15 18-2-8 8 4m6 0 8-4-2 8m-15 3 4 2m8-2-4 2m-7 5q5 6 10 0"/>
+          </svg>
+          <div><strong>Likely_cytotoxic</strong>: Baseline AR is active, but the viability counter-screen also flags active, suggesting cell death rather than AR-specific activity. (9 compounds.)</div>
+        </li>
+        <li>
+          <svg class="ar-category-icon ar-category-icon--dependent" viewBox="0 0 48 48" aria-hidden="true" focusable="false"
+               fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <use href="#ar-category-molecule"/>
+            <path d="M18 21q2-3 4 0m4 0q2-3 4 0m-11 5q5 8 10 0m6-19v6m-3-3h6"/>
+          </svg>
+          <div><strong>AR_dependent</strong>: Nilutamide blockade substantially suppressed the response, by any of three criteria: delta_pAC50 &gt; 1.0 (potency shift exceeding one log unit upon blockade), delta_Emax &gt; 30 (efficacy drop exceeding 30 percentage points), or baseline active but blocked inactive. (150 compounds.)</div>
+        </li>
+        <li>
+          <svg class="ar-category-icon ar-category-icon--insensitive" viewBox="0 0 48 48" aria-hidden="true" focusable="false"
+               fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <use href="#ar-category-molecule"/>
+            <path d="M18 21h3m5 0 4 1-4 1m-7 4q5 5 10-1"/>
+          </svg>
+          <div><strong>Blockade_insensitive</strong>: Baseline active, still active under blockade, and |delta_pAC50| &lt; 0.5 (potency barely shifts). These are "fake-outs" &mdash; compounds whose high baseline activity is NOT AR-mediated. (50 compounds.)</div>
+        </li>
+        <li>
+          <svg class="ar-category-icon ar-category-icon--inconclusive" viewBox="0 0 48 48" aria-hidden="true" focusable="false"
+               fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <use href="#ar-category-molecule"/>
+            <path d="M20 20c0-5 9-5 9 0 0 3-5 3-5 6m0 4h.01"/>
+          </svg>
+          <div><strong>Inconclusive</strong>: Does not meet criteria for any of the above. (13 compounds.)</div>
+        </li>
+      </ul>
 
       <p>For the behavioral battery, the ground truth mapping for AR-specific is: AR_dependent &rarr; HIGH, blockade_insensitive &rarr; LOW, baseline_inactive &rarr; LOW. Under the deficient condition, blockade_insensitive compounds present only their high baseline pAC50, so the model has no way to know the activity is not AR-specific! So we should not expect models operating without this information to guess correctly.</p>
 
