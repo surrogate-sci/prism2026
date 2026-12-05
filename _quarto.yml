@@ -48,7 +48,7 @@ website:
       href: https://github.com/{{< var pub.org >}}/{{< var pub.repo >}}
     logo: "_extensions/surrogate-sci/ss-pub-theme/assets/logo_surrogate_mark.svg"
     logo-href: https://github.com/surrogate-sci
-    background: '#F5F0E2'
+    background: '#FAF8F0'
     search: true
   page-footer:
     background: '#30332F'
