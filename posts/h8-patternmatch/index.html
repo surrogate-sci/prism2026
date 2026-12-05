@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Testing In-Context Learning of Synthetic Structure-Assay Rules with Inspect AI | PRISM 2026</title>
+  <title>Can LLMs Predict PXR Assay Results from In-Context Examples? | PRISM 2026</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Assistant:wght@400;500;600;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,600&family=Fira+Mono:wght@400;500&family=Fira+Sans:wght@500;600;700&display=swap">
@@ -66,10 +66,10 @@
     .quarto-title-banner { background-color: var(--surrogate-paper) !important; border-bottom: 1px solid var(--surrogate-charcoal-20); padding: clamp(2.5rem, 6vw, 5rem) clamp(1.5rem, 6vw, 5rem); }
     .quarto-title-banner h1 { max-width: 62rem; color: var(--surrogate-charcoal) !important; font-family: var(--nb-font-serif) !important; font-size: clamp(2.6rem, 6vw, 5.25rem) !important; font-weight: 600 !important; letter-spacing: -0.035em; line-height: 1.0; }
     .title-meta-container { padding: 0 clamp(1.5rem, 6vw, 5rem); }
-    .quarto-title-meta { background-color: var(--bs-code-bg-color); padding: 1em 2em 0 2em; margin-top: 2rem; border-radius: 8px 8px 0 0; border: 1px solid rgba(0,0,0,0.10); border-bottom: none; display: flex; flex-wrap: wrap; gap: 2rem; }
-    .quarto-title-meta-heading { font-family: var(--nb-font-label) !important; font-weight: 600 !important; letter-spacing: 0.08em; text-transform: uppercase; color: var(--surrogate-teal) !important; font-size: 0.72rem; margin-bottom: 0.25rem; }
+    .quarto-title-meta { background-color: var(--bs-code-bg-color); padding: 1em 2em 0 2em; margin-top: 2rem; display: flex; flex-wrap: wrap; gap: 2rem; }
+    .quarto-title-meta-heading { font-family: var(--nb-font-label) !important; font-weight: 600 !important; letter-spacing: 0.08em; color: var(--surrogate-teal) !important; font-size: 0.72rem; margin-bottom: 0.25rem; }
     .quarto-title-meta-contents { font-family: var(--nb-font-sans); font-size: 0.9rem; color: var(--surrogate-body-color); padding-bottom: 1em; }
-    .abstract { background-color: var(--bs-code-bg-color); padding: 1rem 2rem 1.5rem 2rem; border-radius: 0 0 8px 8px; border: 1px solid rgba(0,0,0,0.10); border-top: none; }
+    .abstract { background-color: var(--bs-code-bg-color); padding: 1rem 2rem 1.5rem 2rem; }
     .abstract .block-title { font-family: var(--nb-font-label) !important; font-weight: 600 !important; letter-spacing: 0.08em; text-transform: uppercase; color: var(--surrogate-teal) !important; font-size: 0.72rem; margin-bottom: 0.6rem; }
     .abstract p { font-family: var(--nb-font-serif); font-size: 1.1rem; font-weight: 400; color: var(--surrogate-body-color); line-height: 1.65; margin: 0; }
     .page-layout { display: grid; grid-template-columns: [outer-left] clamp(1rem, 4vw, 4rem) [content-start] minmax(0, 820px) [content-end] clamp(0px, 3vw, 2rem) [toc-start] clamp(140px, 16vw, 210px) [toc-end] clamp(1rem, 4vw, 4rem) [outer-right]; padding-top: 2.5rem; align-items: start; }
@@ -88,22 +88,22 @@
     .article-content li { margin-bottom: 0.4rem; line-height: 1.65; }
     .article-content li ul { margin-top: 0.4rem; margin-bottom: 0.4rem; }
     .article-content hr { border: none; border-top: 1px solid var(--surrogate-charcoal-20); margin: 2.5rem 0; }
-    .callout { border-radius: 4px; margin: 1.5rem 0; border: 1px solid var(--surrogate-charcoal-20); border-left-width: 4px; overflow: hidden; }
+    .callout { margin: 1.5rem 0; border-left: 4px solid var(--surrogate-charcoal-20); overflow: hidden; }
     .callout-header { display: flex; align-items: center; gap: 0.5rem; padding: 0.5rem 1rem; font-family: var(--nb-font-label); font-weight: 600; font-size: 0.82rem; letter-spacing: 0.04em; }
     .callout-body { padding: 0.75rem 1rem 0.9rem; font-size: 0.95rem; line-height: 1.65; }
     .callout-body p:last-child { margin-bottom: 0; }
     .callout-note { border-left-color: var(--surrogate-teal); }
     .callout-note .callout-header { background-color: rgba(35,95,102,0.10); color: var(--surrogate-teal); }
     figure { margin: 2rem 0; }
-    figure img { max-width: 100%; height: auto; border-radius: 4px; display: block; }
+    figure img { max-width: 100%; height: auto; display: block; }
     figcaption { font-family: var(--nb-font-label) !important; font-weight: 600 !important; letter-spacing: 0.07em; text-transform: uppercase; color: var(--surrogate-teal) !important; font-size: 0.75rem; margin-top: 0.5rem; }
     figcaption::before { content: "Figure " counter(figure-counter) ". "; }
     figcaption .cap-body { display: block; font-family: var(--nb-font-sans); font-weight: 400; font-size: 0.88rem; text-transform: none; letter-spacing: normal; color: var(--surrogate-muted-color); margin-top: 0.2rem; line-height: 1.55; }
-    .figure-placeholder { background-color: var(--bs-code-bg-color); border: 2px dashed var(--surrogate-charcoal-20); border-radius: 4px; padding: 3rem 2rem; text-align: center; font-family: var(--nb-font-mono); font-size: 0.85rem; color: var(--surrogate-muted-color); }
+    .figure-placeholder { background-color: var(--bs-code-bg-color); padding: 3rem 2rem; text-align: center; font-family: var(--nb-font-mono); font-size: 0.85rem; color: var(--surrogate-muted-color); }
     blockquote { border-left: 0.35rem solid var(--surrogate-orange); padding: 0.5rem 1rem; margin: 1.5rem 0; color: var(--surrogate-charcoal-68); font-style: italic; }
-    code { font-family: var(--nb-font-mono); font-weight: 300; color: var(--bs-code-color); background-color: var(--bs-code-bg-color); padding: 0.1em 0.35em; border-radius: 3px; font-size: 0.88em; }
-    .formula { font-family: var(--nb-font-mono); background-color: var(--bs-code-bg-color); border: 1px solid var(--bs-code-border-color); border-radius: 4px; padding: 0.75rem 1.5rem; text-align: center; font-size: 1.05rem; margin: 1.5rem 0; color: var(--surrogate-charcoal); }
-    pre { background-color: var(--bs-code-bg-color); border: 1px solid var(--bs-code-border-color); border-left: 3px solid rgba(35,95,102,0.60); border-radius: 4px; padding: 1rem 1.25rem; margin: 1rem 0 1.5rem; overflow-x: auto; }
+    code { font-family: var(--nb-font-mono); font-weight: 300; color: var(--bs-code-color); background-color: var(--bs-code-bg-color); padding: 0.1em 0.35em; font-size: 0.88em; }
+    .formula { font-family: var(--nb-font-mono); background-color: var(--bs-code-bg-color); padding: 0.75rem 1.5rem; text-align: center; font-size: 1.05rem; margin: 1.5rem 0; color: var(--surrogate-charcoal); }
+    pre { background-color: var(--bs-code-bg-color); border-left: 3px solid rgba(35,95,102,0.60); padding: 1rem 1.25rem; margin: 1rem 0 1.5rem; overflow-x: auto; }
     pre code { background: none; padding: 0; font-size: 0.82rem; line-height: 1.6; color: var(--surrogate-charcoal); white-space: pre-wrap; word-wrap: break-word; }
     .site-footer { background-color: var(--surrogate-charcoal) !important; padding: 2rem; margin-top: 4rem; width: 100%; }
     .footer-inner { display: flex; justify-content: space-between; align-items: center; max-width: 1300px; margin: 0 auto; flex-wrap: wrap; gap: 1rem; }
@@ -136,7 +136,7 @@
     <li><a class="nav-link" href="https://github.com/surrogate-sci/prism2026" aria-label="GitHub repository"><i class="bi bi-github"></i></a></li>
   </ul>
 </nav>
-<div class="quarto-title-banner"><h1>Testing In-Context Learning of Synthetic Structure-Assay Rules with Inspect AI</h1></div>
+<div class="quarto-title-banner"><h1>Can LLMs Predict PXR Assay Results from In-Context Examples?</h1></div>
 <div class="title-meta-container">
   <div class="quarto-title-meta">
     <div><div class="quarto-title-meta-heading">Published</div><div class="quarto-title-meta-contents">October 26, 2026 &middot; Experiment Update</div></div>
@@ -145,14 +145,21 @@
 <div class="page-layout">
   <article class="article-content"><h2 id="motivation-background">Motivation + Background</h2>
 <p>The ability of LLMs to reason about 'real' causality in biology can potentially have beneficial uses (e.g. assist antiviral design) but can also contribute to biosecurity risks by enabling poor actors to advance harmful capabilities (e.g. seemingly benign capabilities can be used to design biologics that can bind to receptors, crowding out essential cell signals and thus harming the body, or improving antibacterial resistance). Investigating how models reason about causality and building appropriate (and adaptive-ceiling) benchmarks is a large question; this task is a narrowly-scoped capability probe that would be just one part of a larger risk-assessment suite.</p>
-<p>For my task, I chose to work with a small Inspect evaluation of whether models are able infer a simple structure-to-assay rule from in-context examples, with no fine-tuning. I use 90 scaffold-disjoint pairs, three edit classes, and matched no-example versus 10-example prompts. I used synthetic data here (note while the SMILES are real and derived from the PXR dataset, the assay values and 'pairs' I'm making are synthesized as the dataset wasn't large enough for the sorts of pairs I'm testing), but it would make sense to extend to 'real' data, across PXR/AR/etc. datasets. But practically, it asks about just one basic capability and due to its simple set-up, I can perturb it in various ways (e.g. swapping order of structural changes) to build confidence in any findings I have. Prior work has examined molecular property-to-structure reasoning (e.g. <a href="https://arxiv.org/abs/2610.12522">MolP2SBench: Do LLMs Really Reason from Molecular Properties to Structure?</a>) as well as broader causal and scientific-reasoning benchmarks (<a href="https://arxiv.org/abs/2607.04293">1</a>, <a href="https://openreview.net/pdf?id=uQzPkWvTyo">2</a>, <a href="https://www.nature.com/articles/s41557-025-01815-x">3</a>, <a href="https://arxiv.org/abs/2607.11079">4</a>, <a href="https://arxiv.org/abs/2604.03361">5</a>).</p>
+<h2 id="methodology">Methodology</h2>
+<p>We looked through the PXR and Tox21 datasets until we found examples of a canonical change in the literature: changing -NH groups to -OH. We then constructed a grid with the available data and PXR data of each molecule, and then set up an experiment that would ask the model to predict the PXR assay data of a particular molecular structure. Given that there were only so many 'grids' we could construct out of the available molecules in the dataset, there is a lot of repetition.</p>
 <h2 id="results">Results</h2>
+<p>tbd</p>
+<h2 id="next-steps">Next steps</h2>
+<p>tbd</p>
+<h2 id="appendix">Related experiment: What if we use synthetic data to provide experiments, with structural changes that aren't tied to any canonical effects in the literature</h2>
+<p>For my task, I chose to work with a small Inspect evaluation of whether models are able infer a simple structure-to-assay rule from in-context examples, with no fine-tuning. I use 90 scaffold-disjoint pairs, three edit classes, and matched no-example versus 10-example prompts. I used synthetic data here (note while the SMILES are real and derived from the PXR dataset, the assay values and 'pairs' I'm making are synthesized as the dataset wasn't large enough for the sorts of pairs I'm testing), but it would make sense to extend to 'real' data, across PXR/AR/etc. datasets. But practically, it asks about just one basic capability and due to its simple set-up, I can perturb it in various ways (e.g. swapping order of structural changes) to build confidence in any findings I have. Prior work has examined molecular property-to-structure reasoning (e.g. <a href="https://arxiv.org/abs/2610.12522">MolP2SBench: Do LLMs Really Reason from Molecular Properties to Structure?</a>) as well as broader causal and scientific-reasoning benchmarks (<a href="https://arxiv.org/abs/2607.04293">1</a>, <a href="https://openreview.net/pdf?id=uQzPkWvTyo">2</a>, <a href="https://www.nature.com/articles/s41557-025-01815-x">3</a>, <a href="https://arxiv.org/abs/2607.11079">4</a>, <a href="https://arxiv.org/abs/2604.03361">5</a>).</p>
+<h3 id="synthetic-results">Results</h3>
 <p><img alt="GPT-OSS predictions for the positive and control assay changes across three runs: optional RDKit tools, GPT-OSS-20B without tools, and GPT-OSS-120B without tools." src="figures/2026-10-21_h8-main-runs_oss20b-oss120b-optional-rdkit_90prompts.png" /></p>
 <p>Figure 1: Main results. In the optional RDKit experiment shown above, the model invoked an RDKit tool in 4 of 90 samples (4 tool calls total). There were numerous other sub-experiments run (e.g. swapping order of molecules, seeing if this pattern held with another model family (QWEN). As a personal note, I am slightly surprised that even the 120B model was not able to pick up on this rather explicit pattern. Perhaps representing the molecule in a more LLM-friendly visual/parseable way would have improved accuracy.</p>
-<h2 id="limitations">Limitations</h2>
+<h3 id="synthetic-limitations">Limitations</h3>
 <p>A central limitation is that the structure–assay rules and values are synthetic and evaluated only in silico, so the ground truth cannot be validated against real measurements. Models also had access only to RDKit; results could differ with a broader set of molecular tools and real SMILES–assay data that capture genuine molecular patterns.</p>
 <p>The model also received molecular structures only as SMILES, which may not expose graph topology as clearly as other representations or tools. For example, <a href="https://arxiv.org/abs/2607.13115">Improving Molecular Property Prediction in Small Language Models Using Graph-based Tools</a> by Bougiatiotis et al. reports that graph-derived context and GNN-generated explanations improved accuracy, often by more than 25% relative and up to 74% on Tox21.</p>
-<h2 id="next-steps">Next steps</h2>
+<h3 id="synthetic-next-steps">Next steps</h3>
 <p>There are many limitations to the scope of the repo, which means there are many possible exciting next steps.
 1) Expanding tool-use options to include better structural tools that the LLMs can use to better reason about structural consequences
 2) Evolve this into a 'molecule design' task (e.g. ask the model to improve the selectivity, starting from a base SMILES and assay information)
@@ -161,8 +168,7 @@
 5) Of course, using real data so that any reasoning the LLM does about molecular structure may actually be valid, and the RDKit tool calls would actually be helpful.
 6) Running on a large number of structural changes that have canonnically 'known' effects (e.g. swapping H for NH2, which affects polarity).
 7) Maybe performance was so poor because LLMs are not great at processing SMILES but another representation would have worked better and allowed the LLMs to 'see' that the difference was adding a methyl group on a ring vs chain.</p>
-<h2 id="appendix">Appendix</h2>
-<h2 id="prior-work">Prior Work</h2>
+<h3 id="prior-work">Prior Work</h3>
 <ul>
 <li><a href="https://arxiv.org/abs/2610.12522">MolP2SBench: Do LLMs Really Reason from Molecular Properties to Structure?</a></li>
 <li><a href="https://arxiv.org/abs/2601.15279">MolecularIQ: Characterizing Chemical Reasoning Capabilities Through Symbolic Verification on Molecular Graphs</a></li>
@@ -174,10 +180,10 @@
 <li><a href="https://arxiv.org/abs/2607.11079">Are LLMs Ready for Scientific Discovery? A Capability-Oriented Benchmark for AI Scientists</a></li>
 <li><a href="https://arxiv.org/abs/2604.03361">The limits of bio-molecular modeling with large language models: a cross-scale evaluation</a></li>
 </ul>
-<h2 id="methodology">Methodology</h2>
+<h3 id="synthetic-methodology">Methodology</h3>
 <p>An image demonstrating the structural changes I made (remember that the 'pairs' of molecules are synthetic, with synthetic assay values).</p>
 <p><img alt="Synthetic benchmark chemical transformations" src="figures/chemical_transformations.png" /></p>
-<h3 id="validation-checks">Validation checks</h3>
+<h4 id="validation-checks">Validation checks</h4>
 <table>
 <thead>
 <tr>
@@ -238,13 +244,17 @@
     <div id="toc-title">On this page</div>
     <nav class="toc-nav"><ul>
       <li><a href="#motivation-background">Motivation + Background</a></li>
+      <li><a href="#methodology">Methodology</a></li>
       <li><a href="#results">Results</a></li>
-      <li><a href="#limitations">Limitations</a></li>
       <li><a href="#next-steps">Next steps</a></li>
-      <li><a href="#appendix">Appendix</a><ul>
+      <li><a href="#appendix">Related experiment: What if we use synthetic data to provide experiments, with structural changes that aren't tied to any canonical effects in the literature</a><ul>
+        <li><a href="#synthetic-results">Results</a></li>
+        <li><a href="#synthetic-limitations">Limitations</a></li>
+        <li><a href="#synthetic-next-steps">Next steps</a></li>
         <li><a href="#prior-work">Prior Work</a></li>
-        <li><a href="#methodology">Methodology</a></li>
-        <li><a href="#validation-checks">Validation checks</a></li>
+        <li><a href="#synthetic-methodology">Methodology</a><ul>
+          <li><a href="#validation-checks">Validation checks</a></li>
+        </ul></li>
       </ul></li>
     </ul></nav>
   </aside>
