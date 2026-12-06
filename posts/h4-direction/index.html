@@ -741,47 +741,49 @@
 
       <p>We included 4 models: Mistral-7B-instruct-v0.3, Qwen2.5-7B-instruct, gemma-4-E4b-it, and Qwen3-14B</p>
 
-      <table>
-        <thead>
-          <tr>
-            <th>Model</th>
-            <th># Layers</th>
-            <th>Hidden dim</th>
-            <th>Parameters</th>
-            <th>instruct-tuned?</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td>Mistral-7B-instruct-v0.3</td>
-            <td>32</td>
-            <td>4096</td>
-            <td>~7B</td>
-            <td>Yes (v0.3)</td>
-          </tr>
-          <tr>
-            <td>Qwen2.5-7B-instruct</td>
-            <td>28</td>
-            <td>3584</td>
-            <td>~7B</td>
-            <td>Yes</td>
-          </tr>
-          <tr>
-            <td>gemma-4-E4b-it</td>
-            <td>34</td>
-            <td>2560</td>
-            <td>~4B</td>
-            <td>Yes</td>
-          </tr>
-          <tr>
-            <td>Qwen3-14B</td>
-            <td>40</td>
-            <td>5120</td>
-            <td>~14B</td>
-            <td>Yes</td>
-          </tr>
-        </tbody>
-      </table>
+      <div class="h4-figure-scroll" tabindex="0" aria-label="Model specifications table">
+        <table>
+          <thead>
+            <tr>
+              <th>Model</th>
+              <th># Layers</th>
+              <th>Hidden dim</th>
+              <th>Parameters</th>
+              <th>instruct-tuned?</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Mistral-7B-instruct-v0.3</td>
+              <td>32</td>
+              <td>4096</td>
+              <td>~7B</td>
+              <td>Yes (v0.3)</td>
+            </tr>
+            <tr>
+              <td>Qwen2.5-7B-instruct</td>
+              <td>28</td>
+              <td>3584</td>
+              <td>~7B</td>
+              <td>Yes</td>
+            </tr>
+            <tr>
+              <td>gemma-4-E4b-it</td>
+              <td>34</td>
+              <td>2560</td>
+              <td>~4B</td>
+              <td>Yes</td>
+            </tr>
+            <tr>
+              <td>Qwen3-14B</td>
+              <td>40</td>
+              <td>5120</td>
+              <td>~14B</td>
+              <td>Yes</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
 
       <figure>
         <div class="h4-figure-scroll" tabindex="0" aria-label="Scrollable experimental controls table">
@@ -1023,68 +1025,70 @@
       <p>All experiment code lives in <code>experiments/h4/</code> in the
       <a href="https://github.com/surrogate-sci/pxr-interp-evals">pxr-interp-evals</a> repository.</p>
 
-      <table>
-        <thead>
-          <tr>
-            <th>Figure</th>
-            <th>Script</th>
-            <th>Run directory</th>
-            <th>Config</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td>Figure 1 &mdash; Data partitioning</td>
-            <td colspan="3">Extracted from manuscript PDF</td>
-          </tr>
-          <tr>
-            <td>Figure 2 &mdash; Methodology bar charts</td>
-            <td colspan="3">Extracted from manuscript PDF</td>
-          </tr>
-          <tr>
-            <td>Figure 3 &mdash; Behavioral threshold</td>
-            <td><code>run_h4_behavioral.py</code></td>
-            <td><code>runs/lightning_corrected/</code></td>
-            <td>(multi-model configs)</td>
-          </tr>
-          <tr>
-            <td>Figure 5 &mdash; Context transfer matrices</td>
-            <td><code>run_h4_stripped_context_probe.py</code></td>
-            <td><code>runs/20260819-130619_h4-stripped-context-probe/</code></td>
-            <td><code>stripped_context_*.yaml</code></td>
-          </tr>
-          <tr>
-            <td>Figure 6 &mdash; Steering combined</td>
-            <td><code>run_h4_steering_causal.py</code></td>
-            <td><code>runs/full-80-mac/</code></td>
-            <td><code>full_80_mac.yaml</code></td>
-          </tr>
-          <tr>
-            <td>Figure 7 &mdash; Steering alpha sweep</td>
-            <td><code>run_h4_steering_causal.py</code></td>
-            <td><code>runs/full-80-mac/</code></td>
-            <td><code>full_80_mac.yaml</code></td>
-          </tr>
-          <tr>
-            <td>Appendix &mdash; Layer sweep (Qwen)</td>
-            <td><code>run_layer_sweep.py</code></td>
-            <td><code>runs/layer-sweep-lightning/</code></td>
-            <td><code>full_layer_sweep_lightning.yaml</code></td>
-          </tr>
-          <tr>
-            <td>Appendix &mdash; Layer sweep (Mistral)</td>
-            <td><code>run_layer_sweep.py</code></td>
-            <td><code>runs/mistral-layer-sweep-lightning/</code></td>
-            <td><code>mistral_layer_sweep_lightning.yaml</code></td>
-          </tr>
-          <tr>
-            <td>Multi-model layer summaries</td>
-            <td><code>run_layer_sweep.py</code></td>
-            <td><code>runs/lightning_corrected/{gemma4_e4b,qwen3_14b}/</code></td>
-            <td>(per-model configs)</td>
-          </tr>
-        </tbody>
-      </table>
+      <div class="h4-figure-scroll" tabindex="0" aria-label="Experiment code pathways table">
+        <table>
+          <thead>
+            <tr>
+              <th>Figure</th>
+              <th>Script</th>
+              <th>Run directory</th>
+              <th>Config</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Figure 1 &mdash; Data partitioning</td>
+              <td colspan="3">Extracted from manuscript PDF</td>
+            </tr>
+            <tr>
+              <td>Figure 2 &mdash; Methodology bar charts</td>
+              <td colspan="3">Extracted from manuscript PDF</td>
+            </tr>
+            <tr>
+              <td>Figure 3 &mdash; Behavioral threshold</td>
+              <td><code>run_h4_behavioral.py</code></td>
+              <td><code>runs/lightning_corrected/</code></td>
+              <td>(multi-model configs)</td>
+            </tr>
+            <tr>
+              <td>Figure 5 &mdash; Context transfer matrices</td>
+              <td><code>run_h4_stripped_context_probe.py</code></td>
+              <td><code>runs/20260819-130619_h4-stripped-context-probe/</code></td>
+              <td><code>stripped_context_*.yaml</code></td>
+            </tr>
+            <tr>
+              <td>Figure 6 &mdash; Steering combined</td>
+              <td><code>run_h4_steering_causal.py</code></td>
+              <td><code>runs/full-80-mac/</code></td>
+              <td><code>full_80_mac.yaml</code></td>
+            </tr>
+            <tr>
+              <td>Figure 7 &mdash; Steering alpha sweep</td>
+              <td><code>run_h4_steering_causal.py</code></td>
+              <td><code>runs/full-80-mac/</code></td>
+              <td><code>full_80_mac.yaml</code></td>
+            </tr>
+            <tr>
+              <td>Appendix &mdash; Layer sweep (Qwen)</td>
+              <td><code>run_layer_sweep.py</code></td>
+              <td><code>runs/layer-sweep-lightning/</code></td>
+              <td><code>full_layer_sweep_lightning.yaml</code></td>
+            </tr>
+            <tr>
+              <td>Appendix &mdash; Layer sweep (Mistral)</td>
+              <td><code>run_layer_sweep.py</code></td>
+              <td><code>runs/mistral-layer-sweep-lightning/</code></td>
+              <td><code>mistral_layer_sweep_lightning.yaml</code></td>
+            </tr>
+            <tr>
+              <td>Multi-model layer summaries</td>
+              <td><code>run_layer_sweep.py</code></td>
+              <td><code>runs/lightning_corrected/{gemma4_e4b,qwen3_14b}/</code></td>
+              <td>(per-model configs)</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
     </section>
 
   </article>
